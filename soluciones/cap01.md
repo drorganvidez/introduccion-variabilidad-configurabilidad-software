@@ -26,8 +26,22 @@ Cada opción nueva duplica el tiempo. Con 30 opciones serían unos 34 años. El 
 python ../cap01/explosion.py 10 20 30
 ```
 
+```
+   10 opciones                      1 024 configuraciones  17,1 minutos
+   20 opciones                  1 048 576 configuraciones  12,1 días
+   30 opciones              1 073 741 824 configuraciones  34,0 años
+```
+
 ## E1.4
 
 La respuesta depende del repositorio que elijas. Busca condiciones como `if plan == "premium"`, `if cliente in CLIENTES_ESPECIALES` o `if os.environ.get("ENTORNO") == "produccion"`.
 
 Al añadir un cliente más hay que localizar todas las condiciones de ese tipo repartidas por el código y decidir en cada una qué debe hacer el cliente nuevo. Si alguna se olvida, el cliente recibe el comportamiento por defecto sin que nadie lo haya decidido. Y como las condiciones no están descritas en ningún sitio, nadie puede saber qué combinaciones de cliente, plan y entorno se han probado.
+
+## Práctica
+
+Las cifras dependen de la versión de cada programa. Con Git 2.56, `git help --config` lista 1025 nombres de variables. Con Bash 5.3, `shopt` muestra 60 opciones y `set -o`, 28. Todas las de Bash son booleanas, porque cada una aparece como `on` u `off`.
+
+En Git hay de los tres tipos. `commit.gpgSign` es booleana, `core.compression` es numérica y `user.name` es de texto.
+
+Un ejemplo de dependencia está en la firma de commits. `gpg.format` elige el formato de la firma y solo tiene efecto cuando Git firma algo, por ejemplo con `commit.gpgSign` activada.

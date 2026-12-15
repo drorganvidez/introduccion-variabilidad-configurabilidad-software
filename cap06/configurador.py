@@ -5,10 +5,16 @@ queda forzada si no puede faltar y prohibida si no puede estar.
 
 Uso interactivo:  python configurador.py
 Uso por guion:    python configurador.py +Web -OAuth +Telegram
+
++Caract selecciona una característica y -Caract la rechaza. Un
+nombre sin signo se toma como +Caract.
 """
 import sys
 
 from comun import cargar
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 fm = cargar()
 nombres = sorted(fm.feature_inclusion_probability())
@@ -44,9 +50,11 @@ def informe(decisiones):
 
 
 def aplicar(decisiones, orden):
-    f, valor = orden[1:], orden[0] == "+"
+    valor = not orden.startswith("-")
+    f = orden.lstrip("+-")
     if f not in nombres:
-        print(f"  {f} no existe en el modelo")
+        print(f"  {f} no existe en el modelo. Escribe +Caract o -Caract"
+              " con el nombre exacto, por ejemplo +Web")
     elif not posible(decisiones, f, valor):
         conflicto = fm.configuration_conflict(
             dict(decisiones, **{f: valor}))
@@ -65,7 +73,11 @@ while True:
     elif len(sys.argv) > 1:
         break
     else:
-        orden = input("+Caract, -Caract o fin > ").strip()
+        try:
+            orden = input("+Caract, -Caract o fin > ").strip()
+        except EOFError:
+            print()
+            break
     if orden in ("", "fin"):
         break
     print(orden)

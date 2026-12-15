@@ -1,8 +1,15 @@
 """Mide el tiempo de un uso típico del gestor en una muestra de
 productos y ajusta un modelo de influencia lineal.
 
-Uso: python rendimiento.py [tamaño_muestra]
-Los productos que fallan por el error del capítulo se omiten.
+Uso: python rendimiento.py [n]
+Mide 2n productos (80 si no se indica). Aprende con la primera
+mitad y valida con la segunda.
+
+Cada producto se ejecuta una vez para calentar y después se mide
+REPETICIONES veces, en rondas, y se usa la mediana. Los productos
+que fallan por el error del capítulo se omiten. Los coeficientes
+se ajustan por mínimos cuadrados y el intervalo de cada uno sale
+de repetir el ajuste con 1000 remuestreos de los productos.
 """
 import random
 import statistics
@@ -16,51 +23,71 @@ import numpy as np
 from comun import cargar
 from gestor import Producto
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 OPCIONES = ["Web", "JSON", "SQLite", "Correo", "Telegram",
             "CSV", "PDF", "OAuth", "EN"]
+TAREAS = 100
+REPETICIONES = 5
 
 
-def medir(sel, tareas=100, repeticiones=3):
-    tiempos = []
-    for _ in range(repeticiones):
-        with tempfile.TemporaryDirectory() as carpeta:
-            p = Producto(sel, carpeta)
-            try:
-                p.entrar("ana", "secreto")
-                t = time.perf_counter()
-                for i in range(tareas):
-                    p.nueva_tarea(f"tarea {i}", date(2026, 12, 15))
-                p.exportar()
-                tiempos.append(time.perf_counter() - t)
-            finally:
-                p.cerrar()
-    return statistics.median(tiempos) * 1000
+def una_vez(sel):
+    """Milisegundos que tarda el producto en crear TAREAS tareas
+    y exportarlas."""
+    with tempfile.TemporaryDirectory() as carpeta:
+        p = Producto(sel, carpeta)
+        try:
+            p.entrar("ana", "secreto")
+            t = time.perf_counter()
+            for i in range(TAREAS):
+                p.nueva_tarea(f"tarea {i}", date(2026, 12, 15))
+            p.exportar()
+            return (time.perf_counter() - t) * 1000
+        finally:
+            p.cerrar()
 
 
 def medir_muestra(muestra):
-    filas, ms = [], []
-    for c in muestra:
-        sel = {f for f, v in c.items() if v}
+    validos = []
+    for sel in muestra:           # calentamiento, y descarta los que fallan
         try:
-            ms.append(medir(sel))
+            una_vez(sel)
         except ValueError:
             continue
-        filas.append([1] + [int(o in sel) for o in OPCIONES])
-    return np.array(filas), np.array(ms)
+        validos.append(sel)
+    tiempos = [[] for _ in validos]
+    for _ in range(REPETICIONES):  # rondas, para repartir el ruido
+        for t, sel in zip(tiempos, validos):
+            t.append(una_vez(sel))
+    X = np.array([[1] + [int(o in sel) for o in OPCIONES]
+                  for sel in validos])
+    y = np.array([statistics.median(t) for t in tiempos])
+    return X, y
+
+
+def ajustar(X, y):
+    return np.linalg.lstsq(X, y, rcond=None)[0]
 
 
 fm = cargar()
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 random.seed(7)
-muestra = fm.sampling(2 * n)
+muestra = [{f for f, v in c.items() if v} for c in fm.sampling(2 * n)]
 X, y = medir_muestra(muestra[:n])
 Xp, yp = medir_muestra(muestra[n:])
 print(f"aprendizaje {len(y)} productos, validación {len(yp)}")
 
-beta, *_ = np.linalg.lstsq(X, y, rcond=None)
-print(f"{'término':10} {'ms':>8}")
-for nombre, b in zip(["base"] + OPCIONES, beta):
-    print(f"{nombre:10} {b:8.1f}")
+beta = ajustar(X, y)
+azar = np.random.default_rng(0)
+remuestreos = []
+for _ in range(1000):
+    i = azar.integers(0, len(y), len(y))
+    remuestreos.append(ajustar(X[i], y[i]))
+bajo, alto = np.percentile(remuestreos, [2.5, 97.5], axis=0)
+print(f"{'término':10} {'ms':>7}   intervalo del 95 %")
+for nombre, b, lo, hi in zip(["base"] + OPCIONES, beta, bajo, alto):
+    print(f"{nombre:10} {b:7.1f}   {lo:7.1f} a {hi:7.1f}")
 
 pred = Xp @ beta
 err = np.abs(pred - yp) / np.maximum(yp, 1)

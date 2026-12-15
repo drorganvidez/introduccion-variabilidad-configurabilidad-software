@@ -4,6 +4,9 @@ Cada flag tiene un tipo (release, experimento, operacion o
 permiso), un estado y, si es temporal, una fecha de caducidad.
 Un despliegue gradual activa el flag para un porcentaje
 estable de usuarios, calculado con un hash del usuario.
+Si falta el fichero, el gestor no arranca. Suponer que no hay
+flags encendería todo lo que se consulta con defecto=True y
+apagaría los interruptores como solo_lectura.
 """
 import json
 import zlib
@@ -21,8 +24,14 @@ def cubeta(nombre, usuario):
 class Flags:
     def __init__(self, fichero="flags.json"):
         ruta = Path(fichero)
-        texto = ruta.read_text("utf-8") if ruta.exists() else "{}"
-        self.flags = json.loads(texto)
+        if not ruta.exists():
+            raise ValueError(f"no existe {ruta.resolve()}. Sin ese "
+                             "fichero no se sabe qué flags están activos "
+                             "y el gestor no arranca")
+        try:
+            self.flags = json.loads(ruta.read_text("utf-8"))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{ruta} no es un JSON válido ({e})") from None
         for nombre, f in self.flags.items():
             if f.get("tipo") not in TIPOS:
                 raise ValueError(f"tipo no válido en el flag {nombre}")

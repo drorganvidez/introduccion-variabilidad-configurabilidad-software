@@ -16,7 +16,13 @@ def cargar(fichero="gestor.toml", entorno=None, args=None):
     conf = dict(DEFECTO)
     ruta = Path(fichero)
     if ruta.exists():
-        conf.update(tomllib.loads(ruta.read_text("utf-8")))
+        leido = tomllib.loads(ruta.read_text("utf-8"))
+        desconocidas = sorted(set(leido) - set(DEFECTO))
+        if desconocidas:
+            raise ValueError(f"{ruta} no admite la clave "
+                             f"{desconocidas[0]!r} "
+                             f"({', '.join(sorted(DEFECTO))})")
+        conf.update(leido)
     entorno = os.environ if entorno is None else entorno
     for clave in DEFECTO:
         valor = entorno.get("GESTOR_" + clave.upper())

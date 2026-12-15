@@ -43,8 +43,16 @@ def test_idiomas():
     assert idioma.traductor("en")("creada", id=3) == "Task 3 created"
 
 
+def test_clave_desconocida(tmp_path):
+    f = tmp_path / "gestor.toml"
+    f.write_text('persistenica = "sqlite"\n')
+    with pytest.raises(ValueError, match="persistenica"):
+        config.cargar(f)
+
+
 def test_cli(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    (tmp_path / "flags.json").write_text("{}")
     assert main(["nueva", "regar"]) == 0
     assert main(["--idioma", "en", "hecha", "1"]) == 0
     assert main(["hecha", "9"]) == 1

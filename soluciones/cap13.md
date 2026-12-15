@@ -1,42 +1,224 @@
 # Soluciones del capítulo 13
 
-SPLENT evoluciona deprisa. Estas soluciones se han ejecutado con la CLI 1.71.2 y el framework 1.38.0, siguiendo el capítulo y la documentación oficial en https://docs.splent.io. Si un comando ha cambiado, manda la documentación.
+SPLENT cambia a menudo. Estas soluciones se ejecutaron en diciembre de 2026 con la CLI 1.71.2 y el framework 1.38.0, siguiendo el capítulo y la documentación oficial en https://docs.splent.io. Si un comando ha cambiado, manda la documentación.
 
 ## Práctica
 
-El modelo de partida está en `cap13/gestor-splent.uvl`. Sustituye `tu-org` por el nombre de tu organización y crea tus características con ese mismo espacio de nombres. El modelo hace obligatorias `auth`, `session_filesystem` y `tasks`, y deja como opcionales `tasks_priority`, `export_csv` y `notify_mail`. `auth` y `session_filesystem` son características publicadas de `splent-io`. La segunda hace falta porque la aplicación necesita un sitio donde guardar las sesiones, y sin ninguna característica que lo diga la derivación se detiene con un error sobre `SESSION_TYPE`. Las restricciones dicen que las tareas necesitan autenticación y que la prioridad y la exportación necesitan las tareas. `notify_mail` no depende de `tasks` en el modelo, y eso es lo que le impide importar su código. SPLENT cuenta 8 configuraciones válidas con `spl:configurations`.
+El modelo de partida está en `cap13/gestor-splent.uvl`. Hace obligatorias `auth`, `session_filesystem` y `tasks`, y deja como opcionales `tasks_priority`, `export_csv` y `notify_mail`. `auth` y `session_filesystem` son características publicadas de `splent-io`. La segunda hace falta porque la aplicación necesita un sitio donde guardar las sesiones, y sin ninguna característica que lo diga la derivación se detiene con un error sobre `SESSION_TYPE`. Las restricciones dicen que las tareas necesitan autenticación y que la prioridad y la exportación necesitan las tareas. `notify_mail` no depende de `tasks` en el modelo, y eso es lo que le impide importar su código.
 
-El orden de trabajo es este.
+La comprobación se hizo con la organización `splent-io` también para las características nuevas, que es lo que usan los comandos y el código de abajo. Mientras no publiques nada sirve igual. Si usas tu propia organización, cámbiala en el modelo (donde pone `tu-org`) y en los comandos, y cambia `splent_io` en los `import` por el espacio de nombres que genere `feature:create`.
 
-1. Crea la línea con `splent spl:create gestor_spl`. El modelo queda en `splent_spl_gestor/gestor_spl.uvl`. Sustitúyelo por el de `cap13/gestor-splent.uvl`.
-2. Crea cada característica con `feature:create`. `tasks` y `tasks_priority` usan el arquetipo por defecto, `full`. `export_csv` y `notify_mail` se crean con `--type service`.
-3. En `tasks`, escribe el modelo `Task` con una clave ajena `user_id` hacia `user.id`, el servicio y una ruta protegida con `login_required` de `splent_feature_auth`. Define la señal con `define_signal("task-created", "splent_feature_tasks")` y emítela al guardar una tarea. En `notify_mail`, conéctate con `connect_signal("task-created", "splent_feature_notify_mail")`. Así el correo se entera de cada tarea sin un solo `import` de `tasks`. `export_csv` sí puede importar el modelo de `tasks`, porque el modelo dice `export_csv => tasks`.
-4. Con la línea sin producto seleccionado, crea el primer producto y selecciónalo. `product:create` se niega a crear un producto si hay otro seleccionado.
+### Paso 1. La línea y su modelo
 
 ```
 splent product:deselect
+splent spl:create gestor_spl
+```
+
+El modelo queda en `splent_spl_gestor/gestor_spl.uvl`. Sustitúyelo por el de `cap13/gestor-splent.uvl`.
+
+Comprobación. flamapy y `splent spl:configurations gestor_spl` cuentan 8 configuraciones, y las características núcleo son `gestor_spl`, `auth`, `session_filesystem` y `tasks`. El README de `cap13` trae la orden de flamapy.
+
+### Paso 2. Las cuatro características
+
+```
+splent feature:create splent-io/splent_feature_tasks
+splent feature:create splent-io/splent_feature_tasks_priority
+splent feature:create splent-io/splent_feature_export_csv --type service
+splent feature:create splent-io/splent_feature_notify_mail --type service
+```
+
+Comprobación. En `/workspace` aparecen `splent_feature_tasks`, `splent_feature_tasks_priority`, `splent_feature_export_csv` y `splent_feature_notify_mail`.
+
+### Paso 3. El código
+
+Todos los ficheros van en `src/splent_io/splent_feature_<nombre>/` dentro de la carpeta de cada característica. `__init__.py` y `repositories.py` se quedan como los genera `feature:create`.
+
+`tasks/models.py`
+
+```python
+from splent_framework.db import db
+
+
+class Task(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    done = db.Column(db.Boolean, nullable=False, default=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+```
+
+`tasks/signals.py`
+
+```python
+from splent_framework.signals.signal_utils import define_signal
+
+task_created = define_signal("task-created", "splent_feature_tasks")
+```
+
+`tasks/services.py`
+
+```python
+from splent_io.splent_feature_tasks.repositories import TasksRepository
+from splent_io.splent_feature_tasks.signals import task_created
+from splent_framework.services.BaseService import BaseService
+
+
+class TasksService(BaseService):
+    def __init__(self):
+        super().__init__(TasksRepository())
+
+    def create_task(self, user_id, title):
+        task = self.create(user_id=user_id, title=title)
+        task_created.send(self, task=task)
+        return task
+
+    def of_user(self, user_id):
+        return self.repository.model.query.filter_by(user_id=user_id).all()
+```
+
+`tasks/routes.py`
+
+```python
+from flask import redirect, render_template, request, url_for
+from flask_login import current_user
+from splent_io.splent_feature_auth.decorators import login_required
+from splent_io.splent_feature_tasks import tasks_bp
+from splent_framework.services.service_locator import service_proxy
+
+tasks_service = service_proxy("TasksService")
+
+
+@tasks_bp.route("/tasks", methods=["GET", "POST"])
+@login_required
+def index():
+    if request.method == "POST":
+        tasks_service.create_task(current_user.id, request.form["title"])
+        return redirect(url_for("tasks.index"))
+    tasks = tasks_service.of_user(current_user.id)
+    return render_template("tasks/index.html", tasks=tasks)
+```
+
+`tasks/templates/tasks/index.html`. Si la refinadora está en el producto, cada tarea muestra su prioridad.
+
+```html
+{% extends shell('app') %}
+{% block content %}
+<h1>Tasks</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="title"><button type="submit">Add</button>
+</form>
+<ul>{% for t in tasks %}<li class="task">{{ t.title }}{% if t.priority is defined %} [{{ t.priority }}]{% endif %}</li>{% endfor %}</ul>
+{% endblock %}
+```
+
+`notify_mail/signals.py`. El receptor no importa nada de `tasks`. En lugar de enviar un correo de verdad, escribe una línea en un fichero, para poder comprobar que se ejecuta sin un servidor de correo.
+
+```python
+from splent_framework.signals.signal_utils import connect_signal
+
+
+@connect_signal("task-created", "splent_feature_notify_mail")
+def on_task_created(sender, task, **kwargs):
+    with open("/tmp/notify_mail.log", "a") as fh:
+        fh.write(f"mail for task {task.title}\n")
+```
+
+`export_csv/services.py`. Puede importar el modelo de `tasks`, porque el modelo dice `export_csv => tasks`.
+
+```python
+import csv
+import io
+
+from splent_io.splent_feature_tasks.models import Task
+
+
+class ExportCsvService:
+    def export(self, user_id):
+        out = io.StringIO()
+        writer = csv.writer(out)
+        writer.writerow(["id", "title", "done"])
+        for t in Task.query.filter_by(user_id=user_id).all():
+            writer.writerow([t.id, t.title, t.done])
+        return out.getvalue()
+```
+
+### Paso 4. El producto completo y la refinadora
+
+`product:create` se niega a crear un producto si hay otro seleccionado, por eso el paso 1 empieza deseleccionando.
+
+```
 splent product:create gestor_full --spl gestor_spl
 splent product:select gestor_full
 splent feature:attach splent-io/splent_feature_auth v1.28.2
 splent feature:attach splent-io/splent_feature_session_filesystem v1.3.1
-splent feature:add tu-org/splent_feature_tasks
-splent feature:add tu-org/splent_feature_export_csv
-splent feature:add tu-org/splent_feature_notify_mail
+splent feature:add splent-io/splent_feature_tasks
+splent feature:add splent-io/splent_feature_export_csv
+splent feature:add splent-io/splent_feature_notify_mail
+splent feature:refine splent_feature_tasks_priority
 ```
 
-5. Ejecuta `splent feature:refine splent_feature_tasks_priority`, elige `tasks` como base y extiende el modelo `Task`. El asistente escribe `[tool.splent.refinement]` con `refines = "splent_feature_tasks"`, genera el esqueleto `TaskPriorityMixin` y añade la refinadora al producto. En el mixin declara la columna, por ejemplo `priority = db.Column(db.Integer, nullable=False, default=0)`.
-6. Comprueba las dependencias con `check:deps` y valida con `product:validate`. Deriva con `product:derive --dev`.
-7. Genera y aplica las migraciones en dos tandas, primero las de la base y después las de la refinadora. Si generas la de la refinadora antes de que exista la tabla `task`, no detecta ninguna columna nueva.
+Las versiones de `feature:attach` son las de diciembre de 2026. `splent feature:versions splent_feature_session_filesystem --latest` da la última. En `feature:refine` elige `tasks` como base y extiende el modelo `Task`. El asistente escribe `[tool.splent.refinement]` con `refines = "splent_feature_tasks"`, genera el esqueleto `TaskPriorityMixin`, registra el mixin en `__init__.py` con `refine_model("Task", TaskPriorityMixin)` y añade la refinadora al producto. Declara la columna en `tasks_priority/models.py`.
+
+```python
+from splent_framework.db import db
+
+
+class TaskPriorityMixin:
+    priority = db.Column(db.Integer, nullable=False, default=0)
+```
+
+Añade las cuatro características a la línea para que `spl:add-feature` escriba las restricciones que deduce del código, y valida.
 
 ```
+splent product:deselect
+splent spl:add-feature gestor_spl splent_feature_tasks
+splent spl:add-feature gestor_spl splent_feature_export_csv
+splent spl:add-feature gestor_spl splent_feature_notify_mail
+splent spl:add-feature gestor_spl splent_feature_tasks_priority
+splent product:select gestor_full
+splent product:validate
+```
+
+Comprobación. La validación termina con `Product is valid.`
+
+### Paso 5. Derivar y migrar
+
+```
+splent product:derive --dev
 splent db:migrate splent_feature_tasks
 splent db:upgrade
 splent db:migrate splent_feature_tasks_priority -m "add priority to tasks"
 splent db:upgrade
 ```
 
-8. Crea una tarea desde `/tasks`. El receptor de `notify_mail` se ejecuta, aunque `notify_mail` no importa nada de `tasks`.
-9. Deselecciona, crea un segundo producto `gestor_min` que solo declare `auth`, `session_filesystem` y `tasks`, y derívalo. La migración de `tasks` ya existe, así que la derivación crea la tabla. Mira su esquema.
+Las migraciones van en dos tandas, primero las de la base y después las de la refinadora. Si generas la de la refinadora antes de que exista la tabla `task`, no detecta ninguna columna nueva.
+
+Comprobación. Desde una terminal con Docker, la base de datos del producto enseña las columnas de la tabla.
+
+```
+docker exec gestor_full_db sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" -e "SHOW COLUMNS FROM task" $MARIADB_DATABASE'
+```
+
+Deben salir `id`, `title`, `done`, `user_id` y `priority`.
+
+### Paso 6. Crear una tarea
+
+Si has cambiado código después de derivar, reinicia con `splent product:restart`. Entra con `user1@example.com` y `1234` y crea una tarea desde `/tasks`.
+
+Comprobación. La tarea aparece en la lista. El receptor de `notify_mail` ha escrito en el contenedor de la aplicación.
+
+```
+docker exec gestor_full_web cat /tmp/notify_mail.log
+```
+
+```
+mail for task Comprar
+```
+
+Esa línea sale aunque `notify_mail` no importa nada de `tasks`. En la comprobación la tarea se llamaba `Comprar`.
+
+### Paso 7. El producto mínimo
 
 ```
 splent product:deselect
@@ -44,13 +226,14 @@ splent product:create gestor_min --spl gestor_spl
 splent product:select gestor_min
 splent feature:attach splent-io/splent_feature_auth v1.28.2
 splent feature:attach splent-io/splent_feature_session_filesystem v1.3.1
-splent feature:add tu-org/splent_feature_tasks
+splent feature:add splent-io/splent_feature_tasks
+splent product:validate
 splent product:derive --dev
 ```
 
-En `gestor_full` la tabla `task` tiene las columnas `id`, `title`, `done`, `user_id` y `priority`. En `gestor_min` tiene las cuatro primeras. La columna de prioridad no aparece porque la migración que la crea pertenece a `tasks_priority` y esa característica no está en el producto.
+La migración de `tasks` ya existe, así que la derivación crea la tabla.
 
-El último paso es la comprobación importante. La variabilidad ha llegado al esquema de la base de datos.
+Comprobación. Con la orden del paso 5 y `gestor_min_db` en lugar de `gestor_full_db`, la tabla `task` tiene `id`, `title`, `done` y `user_id`. La columna de prioridad no aparece porque la migración que la crea pertenece a `tasks_priority` y esa característica no está en el producto. La variabilidad ha llegado al esquema de la base de datos.
 
 ## E13.1
 

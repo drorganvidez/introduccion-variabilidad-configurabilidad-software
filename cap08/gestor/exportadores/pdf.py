@@ -1,4 +1,13 @@
-"""PDF de una página escrito a mano, sin dependencias."""
+"""PDF de una página escrito a mano, sin dependencias.
+
+La fuente Helvetica con WinAnsiEncoding admite los caracteres de
+cp1252, que incluye las tildes, la ñ y el símbolo del euro. Los
+que no están en cp1252 se escriben como ?.
+"""
+
+
+def _bytes(texto):
+    return texto.encode("cp1252", errors="replace")
 
 
 def _escapar(texto):
@@ -18,7 +27,7 @@ def exportar(tareas, ruta):
         "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842]"
         " /Contents 4 0 R /Resources << /Font << /F1 5 0 R >>"
         " >> >>",
-        f"<< /Length {len(flujo.encode('latin-1'))} >>\n"
+        f"<< /Length {len(_bytes(flujo))} >>\n"
         f"stream\n{flujo}\nendstream",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica"
         " /Encoding /WinAnsiEncoding >>",
@@ -27,7 +36,7 @@ def exportar(tareas, ruta):
     posiciones = []
     for n, obj in enumerate(objetos, 1):
         posiciones.append(len(salida))
-        salida += f"{n} 0 obj\n{obj}\nendobj\n".encode("latin-1")
+        salida += _bytes(f"{n} 0 obj\n{obj}\nendobj\n")
     xref = len(salida)
     salida += f"xref\n0 {len(objetos) + 1}\n".encode()
     salida += b"0000000000 65535 f \n"

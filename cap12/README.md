@@ -17,12 +17,27 @@ python analizar_carpeta.py carpeta-con-modelos 60 > resultados.csv
 Sobre los modelos del capítulo 11, con `python analizar_carpeta.py ../cap11`, imprime esto.
 
 ```
-modelo,caracteristicas,configuraciones
-gestor-v1.uvl,20,288
-gestor-v2-postgresql.uvl,21,416
-gestor-v2-refactor.uvl,20,288
-gestor-v2-sin-memoria.uvl,20,384
-gestor-v2-telegram-web.uvl,20,224
+modelo,caracteristicas,configuraciones,exacto
+gestor-v1.uvl,20,288,si
+gestor-v2-postgresql.uvl,21,416,si
+gestor-v2-refactor.uvl,20,288,si
+gestor-v2-sin-memoria.uvl,20,384,si
+gestor-v2-telegram-web.uvl,20,224,si
 ```
 
 flamapy cuenta como características la raíz y las intermedias, no solo las hojas.
+
+La última columna vale `no` cuando flamapy avisa de que su recuento deja fuera alguna restricción que no es booleana. Con `python analizar_carpeta.py ../modelos` pasa con el reloj que suma potencias.
+
+```
+modelo,caracteristicas,configuraciones,exacto
+gestor-muertas.uvl,20,96,si
+gestor-tareas.uvl,20,288,si
+gestor-vacio.uvl,20,0,si
+hamburguesa-portada.uvl,15,88,si
+plan-cardinalidad.uvl,4,6,si
+reloj.uvl,10,48,si
+smartwatch-aritmetico.uvl,9,32,no
+```
+
+Esas 32 configuraciones son las del árbol y las restricciones lógicas, sin la restricción `sum(Power) <= Watt`. No son las configuraciones válidas del modelo, que con un `Integer Watt` sin límites no se pueden contar.

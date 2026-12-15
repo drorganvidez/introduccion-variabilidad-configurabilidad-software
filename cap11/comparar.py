@@ -14,14 +14,20 @@ import sys
 from flamapy.interfaces.python.flamapy_feature_model import (
     FLAMAFeatureModel)
 
-logging.disable(logging.WARNING)
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+logging.disable(logging.WARNING)
+
+
+def seleccionadas(c):
+    if isinstance(c, dict):          # muestra de fm.sampling
+        return frozenset(f for f, v in c.items() if v)
+    return frozenset(c.get_selected_elements())
 
 
 def productos(ruta):
     fm = FLAMAFeatureModel(ruta)
-    return {frozenset(c.get_selected_elements())
-            for c in fm.configurations()}
+    return {seleccionadas(c) for c in fm.configurations()}
 
 
 def clasificar(antes, despues):

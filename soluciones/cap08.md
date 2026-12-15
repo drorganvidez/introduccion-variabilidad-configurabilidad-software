@@ -1,12 +1,23 @@
 # Soluciones del capítulo 8
 
+## Práctica
+
+La solución es la carpeta `cap08`. Su `README.md` tiene las órdenes y la
+salida que deben dar, y `python -m pytest tests`, lanzado desde `cap08`,
+pasa 23 pruebas. Además de lo que pide el enunciado, la solución se niega a
+arrancar si falta `flags.json` o si `gestor.toml` tiene una clave
+desconocida, avisa y sigue si un plugin activo se ha desinstalado y exporta
+a PDF textos con tildes o con el símbolo del euro.
+
 ## E8.1. Capas de configuración
 
 Con `gestor.toml` pidiendo SQLite, `GESTOR_PERSISTENCIA=memoria` y
 `--persistencia json`, las tareas van a `tareas.json`. El argumento es la
 capa más alta. Si se quita el argumento, gana la variable de entorno y las
 tareas se guardan en memoria, de modo que desaparecen al terminar la orden.
-El fichero no llega a contar en ningún caso. Comprobado con el gestor base.
+El fichero no llega a contar en ningún caso. Comprobado con el gestor base,
+desde la carpeta `gestor` y con un `gestor.toml` que contiene
+`persistencia = "sqlite"`.
 
 ```
 $ GESTOR_PERSISTENCIA=memoria python -m gestor --persistencia json nueva a
@@ -53,8 +64,8 @@ admite. Un flag declarado que nadie consulta, en cambio, siempre es un
 error o un resto olvidado.
 
 La prueba usa los exportadores instalados, así que necesita el plugin de
-Markdown (`pip install ../../cap08/plugin-markdown`). Sin él, `exportar_md`
-aparece como huérfano, que es justo lo que pasaría en producción si se
+Markdown, que se instala desde la carpeta `cap08` con
+`pip install ./plugin-markdown`. Sin él, `exportar_md` aparece como huérfano, que es justo lo que pasaría en producción si se
 desinstala un plugin y se olvida su flag.
 
 ## E8.4. Opción o flag

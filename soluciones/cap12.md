@@ -39,7 +39,7 @@ python analizar_carpeta.py carpeta-descargada 60 > resultados.csv
 ```
 
 4. Ordena el CSV por número de características. El más grande es la última fila.
-5. Las filas con `no terminado` son los modelos que flamapy no ha podido contar en un minuto, y las de `error`, los que no ha podido leer. Prueba los primeros con otro motor de flamapy o con más tiempo, y revisa los segundos con uvlstudio o con el IDE de flamapy para ver qué construcción falla.
+5. Las filas con `no terminado` son los modelos que flamapy no ha podido contar en un minuto, y las de `error`, los que no ha podido leer. Prueba los primeros con otro motor de flamapy o con más tiempo, y revisa los segundos con uvlstudio o con el IDE de flamapy para ver qué construcción falla. Las filas con `no` en la columna `exacto` son modelos con atributos y restricciones aritméticas. Su número cuenta solo el árbol y las restricciones lógicas, así que no lo compares con los demás ni lo uses como número de configuraciones válidas.
 
 Con modelos de unos pocos cientos de características el recuento suele tardar poco. Los que no terminan suelen ser los de miles de características con muchas restricciones entre ramas.
 

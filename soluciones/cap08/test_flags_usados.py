@@ -37,4 +37,8 @@ def test_no_hay_flags_sin_declarar():
 
 
 def test_no_hay_flags_huerfanos():
-    assert declarados() - consultados() == set()
+    huerfanos = declarados() - consultados()
+    assert huerfanos == set(), (
+        f"flags declarados que nadie consulta: {sorted(huerfanos)}. "
+        "Si es exportar_md, instala el plugin desde la carpeta cap08 con "
+        "pip install ./plugin-markdown")

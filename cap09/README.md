@@ -7,18 +7,23 @@
 | `kconfig_a_uvl.py` | Traduce un Kconfig sencillo a UVL |
 | `gestor-kconfig.uvl` | Resultado de traducir `Kconfig` con el script anterior |
 
-Los scripts solo usan la biblioteca estándar de Python 3.8 o posterior. Para contar productos hace falta flamapy y para configurar el `Kconfig` del gestor, Kconfiglib.
+## Preparar el entorno
+
+Este capítulo no tiene instalación propia. Usa el entorno `.venv` que se crea en la raíz del material siguiendo el `README.md` de la raíz, con `pip install -r requirements.txt`, que ya instala flamapy 2.9.0 y Kconfiglib 14.1.0. Actívalo y entra en esta carpeta con `cd cap09`. Todas las órdenes de este fichero se lanzan desde aquí.
+
+## Traducir el gestor a UVL
 
 ```bash
-pip install flamapy kconfiglib
 python contar_kconfig.py Kconfig
 python kconfig_a_uvl.py Kconfig Gestor > gestor-kconfig.uvl
 python -c "from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel as F; print(F('gestor-kconfig.uvl').configurations_number())"
 ```
 
-El último comando imprime 440. El modelo original del gestor tiene 288 productos. La diferencia se explica en el capítulo.
+`kconfig_a_uvl.py` avisa de que ignora `MAX_TAREAS`, que no es booleana. El último comando imprime 440. El modelo original del gestor tiene 288 productos. La diferencia se explica en el capítulo.
 
 ## Configurar el gestor con Kconfiglib
+
+Las órdenes de Kconfiglib leen el fichero `Kconfig` de la carpeta actual. Desde otra carpeta fallan con `No such file or directory: 'Kconfig'`.
 
 ```bash
 alldefconfig            # escribe .config con los valores por defecto
@@ -33,7 +38,10 @@ menuconfig              # interfaz de texto, en Windows necesita windows-curses
 git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git
 cd linux
 git sparse-checkout set --no-cone '**/Kconfig*' '**/Makefile'
-python ../contar_kconfig.py .
+cd ..
+python contar_kconfig.py linux
 ```
 
-Con la versión 7.4-rc7, descargada el 15 de diciembre de 2026, el recuento da 1973 ficheros, 22987 entradas y 22171 símbolos distintos. Con otra versión saldrán otras cifras.
+Con la versión 7.4-rc7, descargada el 15 de diciembre de 2026, el clon ocupa unos 37 MB y el recuento da 1973 ficheros, 22987 entradas y 22171 símbolos distintos. Con otra versión saldrán otras cifras.
+
+Las soluciones de los ejercicios están en `../soluciones/cap09.md`.

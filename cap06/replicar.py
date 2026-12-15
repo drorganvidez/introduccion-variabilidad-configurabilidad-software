@@ -8,6 +8,9 @@ import time
 
 from comun import cargar
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 PLANTILLA = open("gestor-tareas.uvl", encoding="utf-8").read()
 
 

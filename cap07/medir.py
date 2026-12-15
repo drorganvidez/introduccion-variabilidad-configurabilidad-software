@@ -6,7 +6,11 @@ ficheros nuevos. Las líneas en blanco no cuentan.
 Uso: python medir.py
 """
 import difflib
+import sys
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 AQUI = Path(__file__).parent
 BASE = AQUI.parent / "gestor" / "gestor"
@@ -42,7 +46,10 @@ def medir(variante):
 if __name__ == "__main__":
     print(f"{'variante':16} {'núcleo':>6} {'+':>4} {'-':>4} "
           f"{'nuevas':>6} {'anot.':>5}")
-    for v in VARIANTES:
-        tocados, mas, menos, nuevas, anot = medir(v)
+    medidas = {v: medir(v) for v in VARIANTES}
+    for v, (tocados, mas, menos, nuevas, anot) in medidas.items():
         print(f"{v:16} {len(tocados):>6} {mas:>4} {menos:>4} "
-              f"{nuevas:>6} {anot:>5}  {', '.join(tocados)}")
+              f"{nuevas:>6} {anot:>5}")
+    print("ficheros del núcleo que cambian")
+    for v, (tocados, *_) in medidas.items():
+        print(f"  {v:16} {', '.join(tocados)}")

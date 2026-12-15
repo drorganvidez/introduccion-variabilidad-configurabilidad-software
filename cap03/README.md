@@ -6,4 +6,4 @@ Elige una familia de productos de software que uses, como las ediciones de un si
 
 No hay una única respuesta. Una tabla con tres columnas, diferencia, quién decide y cuándo, es suficiente para ordenar lo que encuentres.
 
-Las soluciones de los ejercicios están en `../soluciones/cap03.md`.
+Las soluciones de los ejercicios y un ejemplo resuelto de la práctica están en `../soluciones/cap03.md`.

@@ -33,9 +33,13 @@ class Plugins:
     def __init__(self, estado="plugins.json"):
         self.estado = Path(estado)
         self.activos = {}
+        self.ausentes = []  # activos en el fichero pero no instalados
         if self.estado.exists():
             for nombre in json.loads(self.estado.read_text("utf-8")):
-                self.activar(nombre, guardar=False)
+                try:
+                    self.activar(nombre, guardar=False)
+                except (LookupError, ImportError):
+                    self.ausentes.append(nombre)
 
     def activar(self, nombre, guardar=True):
         cargadores = disponibles()

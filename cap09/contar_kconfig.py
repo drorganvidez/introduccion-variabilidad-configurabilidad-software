@@ -12,6 +12,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 ENTRADA = re.compile(r"^\s*(?:menu)?config\s+(\w+)")
 TIPO = re.compile(r"^\s*(?:def_)?(bool|tristate|string|int|hex)\b")
 OTROS = {

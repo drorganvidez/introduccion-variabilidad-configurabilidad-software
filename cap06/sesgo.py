@@ -4,8 +4,12 @@ descarta lo inválido. Compara sus frecuencias con las reales.
 Uso: python sesgo.py
 """
 import random
+import sys
 
 from comun import cargar
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 fm = cargar()
 real = fm.feature_inclusion_probability()

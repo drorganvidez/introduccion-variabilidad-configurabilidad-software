@@ -5,9 +5,10 @@ import tempfile
 import warnings
 from datetime import date
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
-sys.stdout.reconfigure(encoding="utf-8")
 
 from flamapy.interfaces.python.flamapy_feature_model import (  # noqa: E402
     FLAMAFeatureModel)

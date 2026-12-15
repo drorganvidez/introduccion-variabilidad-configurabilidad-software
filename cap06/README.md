@@ -4,13 +4,7 @@ Material del capítulo 6. Todos los scripts usan el modelo `gestor-tareas.uvl` d
 
 ## Preparar el entorno
 
-Los scripts se han probado con flamapy 2.9.0 y Python 3.12. Con Python 3.13 o posterior pip intenta compilar `python-sat` y falla si no tienes un compilador de C, así que conviene usar 3.12.
-
-```
-python -m venv venv
-venv/Scripts/activate        # en Linux o macOS, source venv/bin/activate
-pip install -r requirements.txt
-```
+Este capítulo no tiene instalación propia. Usa el entorno `.venv` que se crea en la raíz del material siguiendo el `README.md` de la raíz, con `pip install -r requirements.txt`, que ya instala flamapy 2.9.0. Actívalo y entra en esta carpeta con `cd cap06`.
 
 ## Scripts
 
@@ -20,7 +14,7 @@ pip install -r requirements.txt
 | `replicar.py k` | Construye una familia con k copias del gestor y compara el tiempo de contar enumerando y compilando a un BDD |
 | `sesgo.py` | Genera 10 000 productos recorriendo el árbol al azar y muestra el sesgo frente a las frecuencias reales |
 | `muestrear.py` | Compara la cobertura de pares de muestras uniformes con la de una muestra 2-wise |
-| `configurador.py [+Caract -Caract ...]` | Configurador mínimo que propaga decisiones y explica conflictos |
+| `configurador.py [+Caract -Caract ...]` | Configurador mínimo que propaga decisiones y explica conflictos. Sin argumentos pregunta las decisiones una a una. Un nombre sin signo se toma como `+` |
 | `comun.py` | Funciones compartidas por los scripts anteriores |
 
 ## Práctica. Contar las configuraciones del gestor y de un modelo grande de UVLHub

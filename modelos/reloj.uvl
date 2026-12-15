@@ -1,14 +1,14 @@
 features
     Reloj
         mandatory
-            Pantalla
+            Pantalla {abstract}
                 alternative
                     Tactil
                     Estandar
         optional
             Pago
             GPS
-            Sensores
+            Sensores {abstract}
                 or
                     Pulso
                     Sueno

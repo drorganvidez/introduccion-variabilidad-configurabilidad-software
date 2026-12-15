@@ -61,7 +61,8 @@ def test_inyeccion(canales, tmp_path, monkeypatch, capsys, cargar):
     assert canales_en(salida) == esperado(canales)
 
 
-def test_restriccion_en_las_tres(tmp_path, monkeypatch, cargar):
+def test_restriccion_en_las_tres(tmp_path, monkeypatch, capsys,
+                                 cargar):
     monkeypatch.chdir(tmp_path)
     preproc.derivar(AQUI / "a_anotativo" / "gestor",
                     tmp_path / "a" / "gestor", ["Correo"])
@@ -70,11 +71,50 @@ def test_restriccion_en_las_tres(tmp_path, monkeypatch, cargar):
     for carpeta in (tmp_path / "a", tmp_path / "b",
                     AQUI / "c_inyeccion"):
         cli = cargar(carpeta)
-        try:
-            codigo = cli.main(["--persistencia", "memoria", "lista"])
-        except (SystemExit, ValueError):
-            codigo = 1
-        assert codigo != 0
+        assert cli.main(["--persistencia", "memoria", "lista"]) == 2
+        assert capsys.readouterr().err == (
+            "error de configuración. las notificaciones necesitan "
+            "guardar en disco\n")
+
+
+@pytest.mark.parametrize("toml, canales", [
+    ('notificaciones = "correo"', {"correo"}),
+    ('notificaciones = "correo, telegram"', {"correo", "telegram"}),
+    ('notificaciones = ["telegram"]', {"telegram"}),
+])
+def test_inyeccion_formatos(toml, canales, tmp_path, monkeypatch, capsys,
+                            cargar):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GESTOR_NOTIFICACIONES", raising=False)
+    (tmp_path / "gestor.toml").write_text(toml + "\n", "utf-8")
+    cli = cargar(AQUI / "c_inyeccion")
+    assert canales_en(ejecutar(cli, capsys, ["nueva", "x"])) == canales
+
+
+@pytest.mark.parametrize("toml", ['notificaciones = ["sms"]',
+                                  "notificaciones = 3",
+                                  'notificacione = ["correo"]'])
+def test_inyeccion_errores(toml, tmp_path, monkeypatch, capsys, cargar):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GESTOR_NOTIFICACIONES", raising=False)
+    (tmp_path / "gestor.toml").write_text(toml + "\n", "utf-8")
+    cli = cargar(AQUI / "c_inyeccion")
+    assert cli.main(["lista"]) == 2
+    assert capsys.readouterr().err.startswith("error de configuración.")
+
+
+def test_nombres_contra_el_modelo(tmp_path):
+    with pytest.raises(ValueError, match="¿Querías decir Telegram?"):
+        preproc.derivar(AQUI / "a_anotativo" / "gestor",
+                        tmp_path / "p" / "gestor", ["telegram"])
+    with pytest.raises(ValueError, match="Telgram"):
+        preproc.procesar("# #if Telgram\nx\n# #endif\n", set(),
+                         preproc.caracteristicas())
+    with pytest.raises(ValueError, match="¿Querías decir Correo?"):
+        componer.componer(tmp_path / "q", ["Corre"])
+    with pytest.raises(ValueError, match="no tiene módulo"):
+        componer.componer(tmp_path / "q", ["Web"])
+    assert not (tmp_path / "p").exists() and not (tmp_path / "q").exists()
 
 
 def test_preproc_anidado():

@@ -8,3 +8,9 @@ build/
 *.db
 *.sqlite
 tareas.json
+familia-*.uvl
+plugins.json
+tareas.csv
+tareas.md
+tareas.pdf
+producto/

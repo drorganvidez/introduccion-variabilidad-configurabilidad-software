@@ -23,3 +23,17 @@ Si el framework solo ofrece librerías y herramientas, el equipo está en el esc
 Encaja mejor como sistema configurable. Quien configura es el usuario o quien administra el sitio, no el fabricante. El binding time es tardío, porque los plugins se instalan y se activan con el sitio en marcha. Y el modelo es implícito, ya que las dependencias y las incompatibilidades entre plugins no están descritas en ningún modelo común.
 
 Tiene rasgos de línea de producto, como un núcleo compartido y piezas reutilizables, y por eso es un buen ejemplo de que las dos tradiciones se estudian juntas.
+
+## Práctica
+
+No hay una única respuesta. Este es un ejemplo con Windows 11 Home y Windows 11 Pro, la pareja del ejercicio E1.1.
+
+| Diferencia | Quién decide | Cuándo |
+|---|---|---|
+| Qué trae cada edición | Microsoft | al diseñar las ediciones |
+| BitLocker y Hyper-V, solo en Pro | quien compra el equipo o la licencia | al comprar |
+| Paso de Home a Pro | el usuario | después, con una clave de producto y sin reinstalar |
+
+Las dos ediciones comparten el núcleo del sistema, la interfaz y las aplicaciones, y se distinguen por un conjunto de funciones que el fabricante decide de antemano. La edición se obtiene siempre de la misma manera, con la licencia, y no con un desarrollo aparte para cada cliente. Por eso encaja mejor como línea de producto planificada que como familia que creció clonando y adaptando.
+
+Una respuesta con otra familia es buena si para cada diferencia dice quién la decide y cuándo, y si la conclusión se apoya en la definición del capítulo, sobre todo en si hay una parte común gestionada y una forma prescrita de obtener cada producto.

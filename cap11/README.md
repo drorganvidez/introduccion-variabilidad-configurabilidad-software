@@ -9,8 +9,13 @@
 | `gestor-v2-sin-memoria.uvl` | Sustituye `Memoria` por `PostgreSQL` y quita su restricción | arbitraria |
 | `comparar.py` | Clasifica la edición entre dos modelos comparando sus productos | |
 
+## Preparar el entorno
+
+Este capítulo no tiene instalación propia. Usa el entorno `.venv` que se crea en la raíz del material siguiendo el `README.md` de la raíz, con `pip install -r requirements.txt`, que ya instala flamapy 2.9.0. Actívalo y entra en esta carpeta con `cd cap11`.
+
+## Práctica
+
 ```bash
-pip install flamapy
 python comparar.py gestor-v1.uvl gestor-v2-telegram-web.uvl
 ```
 

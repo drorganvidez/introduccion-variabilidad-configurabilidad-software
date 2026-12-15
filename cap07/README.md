@@ -24,23 +24,58 @@ soluciones. En todas el envío real se ha cambiado por `print`.
 
 ## Cómo se ejecuta
 
+Este capítulo no tiene instalación propia. Usa el entorno `.venv` de la
+raíz del material, creado con `pip install -r requirements.txt` como
+explica el `README.md` de la raíz. Las órdenes siguientes empiezan en esta
+carpeta, `cap07`, y vuelven a ella al terminar cada bloque, así que se
+pueden pegar seguidas.
+
 ```
 cd a_anotativo
 python preproc.py gestor producto/gestor Telegram
-cd producto && python -m gestor nueva "regar las plantas"
+cd producto
+python -m gestor nueva "regar las plantas"
+cd ../..
 
 cd b_composicional
 python componer.py producto Correo
-cd producto && python -m gestor nueva "regar"
+cd producto
+python -m gestor nueva "regar"
+cd ../..
 
 cd c_inyeccion
 GESTOR_NOTIFICACIONES=correo,telegram python -m gestor nueva "regar"
+cd ..
 
 python medir.py
 ```
 
-En Windows con PowerShell la variable de entorno se fija con
-`$env:GESTOR_NOTIFICACIONES = "correo,telegram"`.
+En Windows con PowerShell la variable de entorno se fija antes, en una
+línea aparte, con `$env:GESTOR_NOTIFICACIONES = "correo,telegram"`, y se
+borra después con `Remove-Item Env:GESTOR_NOTIFICACIONES`.
+
+`preproc.py` y `componer.py` comprueban los nombres contra
+`../modelos/gestor-tareas.uvl` y se niegan a derivar si alguno no es una
+característica del modelo, por ejemplo `telegram` en minúsculas. En
+`c_inyeccion` los canales también se pueden poner en un `gestor.toml`, como
+lista (`notificaciones = ["correo", "telegram"]`) o como texto separado por
+comas (`notificaciones = "correo,telegram"`).
+
+### Resultado esperado
+
+```
+[telegram] Nueva tarea 1. regar las plantas
+Tarea 1 creada
+[correo] Nueva tarea 1. regar
+Tarea 1 creada
+[correo] Nueva tarea 1. regar
+[telegram] Nueva tarea 1. regar
+Tarea 1 creada
+```
+
+y después la tabla de `medir.py` que aparece en el capítulo. Si repites las
+órdenes, el número de tarea crece, porque cada producto guarda sus tareas en
+un `tareas.json` de su carpeta.
 
 ## Pruebas
 
@@ -49,4 +84,5 @@ python -m pytest tests
 ```
 
 Las pruebas derivan los cuatro productos de cada versión, comprueban qué
-canales avisan y verifican la restricción con la persistencia en memoria.
+canales avisan, verifican que las tres versiones rechazan la persistencia en
+memoria con el mismo mensaje y que los nombres mal escritos se rechazan.

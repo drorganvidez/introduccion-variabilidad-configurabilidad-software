@@ -29,7 +29,11 @@ def main(argv=None):
     t = idioma.traductor(conf["idioma"])
     repo = persistencia.crear(conf["persistencia"], conf["ruta"])
     servicio = ServicioTareas(repo)
-    caracteristicas.instalar_todas(servicio, conf)
+    try:
+        caracteristicas.instalar_todas(servicio, conf)
+    except ValueError as e:
+        print(f"error de configuración. {e}", file=sys.stderr)
+        return 2
     try:
         if a.orden == "nueva":
             print(t("creada", id=servicio.crear(a.titulo).id))

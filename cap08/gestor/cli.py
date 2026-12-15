@@ -13,6 +13,9 @@ def construir_parser():
     p.add_argument("--persistencia")
     p.add_argument("--ruta")
     p.add_argument("--idioma")
+    # El usuario lo da quien ejecuta la orden, así que cualquiera puede
+    # hacerse pasar por otro. Basta para probar los flags, pero un flag
+    # de permiso real necesita el usuario autenticado.
     p.add_argument("--usuario", default=os.environ.get("USER")
                    or os.environ.get("USERNAME"))
     sub = p.add_subparsers(dest="orden", required=True)
@@ -35,11 +38,11 @@ def main(argv=None):
     try:
         conf = config.cargar(args={"persistencia": a.persistencia,
                                    "ruta": a.ruta, "idioma": a.idioma})
+        flags = Flags()
     except ValueError as e:
         print(f"error de configuración. {e}", file=sys.stderr)
         return 2
     t = idioma.traductor(conf["idioma"])
-    flags = Flags()
     if flags.activo("solo_lectura") and a.orden in (
             "nueva", "hecha", "borra"):
         print("modo de solo lectura activado", file=sys.stderr)
@@ -47,6 +50,10 @@ def main(argv=None):
     repo = persistencia.crear(conf["persistencia"], conf["ruta"])
     servicio = ServicioTareas(repo)
     plugins = Plugins()
+    for nombre in plugins.ausentes:
+        print(f"aviso. el plugin {nombre} figura como activo pero no está "
+              "instalado y se ignora. Quítalo con "
+              f"python -m gestor desactiva {nombre}", file=sys.stderr)
     try:
         if a.orden == "nueva":
             print(t("creada", id=servicio.crear(a.titulo).id))

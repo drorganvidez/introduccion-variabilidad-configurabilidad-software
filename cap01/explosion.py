@@ -4,7 +4,15 @@ Uso: python explosion.py 10 20 30
 """
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+
 SEGUNDOS_POR_PRUEBA = 1
+
+
+def es(numero, decimales=0):
+    """Escribe el número como en el libro, 1 024 y 17,1."""
+    texto = f"{numero:,.{decimales}f}"
+    return texto.replace(",", " ").replace(".", ",")
 
 
 def duracion(segundos):
@@ -12,15 +20,15 @@ def duracion(segundos):
                 ("horas", 3600), ("minutos", 60)]
     for nombre, tam in unidades:
         if segundos >= tam:
-            return f"{segundos / tam:,.1f} {nombre}"
-    return f"{segundos} segundos"
+            return f"{es(segundos / tam, 1)} {nombre}"
+    return f"{es(segundos)} segundos"
 
 
 def main(valores):
     for n in valores:
         total = 2 ** n
         tiempo = duracion(total * SEGUNDOS_POR_PRUEBA)
-        print(f"{n:>5} opciones  {total:>25,} configuraciones"
+        print(f"{n:>5} opciones  {es(total):>25} configuraciones"
               f"  {tiempo}")
 
 

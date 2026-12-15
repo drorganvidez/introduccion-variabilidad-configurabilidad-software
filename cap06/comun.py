@@ -4,6 +4,7 @@ import sys
 import warnings
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)

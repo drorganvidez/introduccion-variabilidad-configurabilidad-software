@@ -1,5 +1,37 @@
 # Soluciones del capítulo 7
 
+## Práctica
+
+Las soluciones son las carpetas `a_anotativo`, `b_composicional` y
+`c_inyeccion` de `cap07`. Con ellas, `python medir.py` da
+
+```
+variante         núcleo    +    - nuevas anot.
+a_anotativo           2   22    0      9    18
+b_composicional       2   12    1     32     0
+c_inyeccion           3   28    4     10     0
+ficheros del núcleo que cambian
+  a_anotativo      cli.py, servicio.py
+  b_composicional  cli.py, servicio.py
+  c_inyeccion      cli.py, config.py, servicio.py
+```
+
+Tus cifras no tienen por qué coincidir. Lo que debe repetirse es el
+patrón. La anotativa pone sus líneas en el núcleo y muchas son directivas,
+la composicional apenas toca el núcleo y pone el código en ficheros nuevos,
+y la de parámetros reparte el cambio entre el servicio, la configuración y
+`cli.py`. Con persistencia en memoria y algún canal elegido, las tres deben
+responder
+
+```
+error de configuración. las notificaciones necesitan guardar en disco
+```
+
+y terminar con código 2. `python -m pytest tests` en `cap07` pasa 22
+pruebas con las soluciones. Para lanzarlas contra tu código, pon tus tres
+versiones en carpetas con esos mismos nombres o cambia las rutas que usa
+`tests/test_variantes.py`.
+
 ## E7.1. Avisar cuando se borra una tarea
 
 **Anotativa.** Solo cambia `servicio.py`. En `borrar` se añaden dos bloques,
@@ -88,9 +120,22 @@ $ python trazabilidad.py ../../modelos/gestor-tareas.uvl \
       ../../cap07/b_composicional/gestor/caracteristicas
 ```
 
-Termina con código 0 si todo cuadra. Si borras `telegram.py` y creas un
-`sms.py` vacío, imprime una línea por cada problema y termina con código 1,
-lo que permite usarlo en la integración continua. Para modelos con
+Si todo cuadra imprime
+
+```
+todo cuadra. Cada hija de Notificaciones tiene su módulo y no sobra ninguno
+```
+
+y termina con código 0. Si borras `telegram.py` y creas un `sms.py` vacío,
+imprime una línea por cada problema y termina con código 1, lo que permite
+usarlo en la integración continua.
+
+```
+falta el módulo de la característica telegram
+el módulo sms no corresponde a ninguna característica
+```
+
+Sin argumentos muestra cómo se usa. Para modelos con
 `imports` o con nombres entre comillas complejos conviene leer el modelo con
 flamapy en lugar de con este analizador mínimo.
 

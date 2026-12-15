@@ -23,13 +23,13 @@ def main(argv=None):
     try:
         conf = config.cargar(args={"persistencia": a.persistencia,
                                    "ruta": a.ruta, "idioma": a.idioma})
+        # #if Correo or Telegram
+        if conf["persistencia"] == "memoria":
+            raise ValueError("las notificaciones necesitan guardar en disco")
+        # #endif
     except ValueError as e:
         print(f"error de configuración. {e}", file=sys.stderr)
         return 2
-    # #if Correo or Telegram
-    if conf["persistencia"] == "memoria":
-        sys.exit("las notificaciones necesitan guardar en disco")
-    # #endif
     t = idioma.traductor(conf["idioma"])
     repo = persistencia.crear(conf["persistencia"], conf["ruta"])
     servicio = ServicioTareas(repo)

@@ -7,6 +7,9 @@ import time
 
 from comun import cargar
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 ruta = sys.argv[1] if len(sys.argv) > 1 else "gestor-tareas.uvl"
 fm = cargar(ruta)
 

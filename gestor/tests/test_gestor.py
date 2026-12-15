@@ -39,6 +39,13 @@ def test_valor_invalido(tmp_path):
         config.cargar(tmp_path / "no", entorno={"GESTOR_IDIOMA": "fr"})
 
 
+def test_clave_desconocida(tmp_path):
+    f = tmp_path / "gestor.toml"
+    f.write_text('persistenica = "sqlite"\n')
+    with pytest.raises(ValueError, match="persistenica"):
+        config.cargar(f)
+
+
 def test_idiomas():
     assert idioma.traductor("en")("creada", id=3) == "Task 3 created"
 

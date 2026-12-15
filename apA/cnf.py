@@ -5,7 +5,11 @@ las 2^20 asignaciones posibles. Debe imprimir 288.
 
 Uso: python cnf.py
 """
+import sys
 from itertools import product
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 VARIABLES = ("G I CLI Web P M J S D ES EN "
              "A U O N C T X CSV PDF").split()

@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +28,16 @@ def test_trazabilidad(tmp_path):
     (copia / "sms.py").write_text("")
     assert trazabilidad.comprobar(MODELO, copia) == (
         ["telegram"], ["sms"])
+
+
+def test_trazabilidad_orden():
+    script = str(AQUI / "trazabilidad.py")
+    r = subprocess.run([sys.executable, script], capture_output=True,
+                       text=True, encoding="utf-8")
+    assert r.returncode == 1 and r.stderr.startswith("Uso:")
+    r = subprocess.run([sys.executable, script, str(MODELO), str(CARAC)],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0 and r.stdout.startswith("todo cuadra")
 
 
 def test_correo_con_idioma(capsys):

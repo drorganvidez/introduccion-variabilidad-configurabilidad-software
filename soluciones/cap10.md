@@ -21,6 +21,26 @@ La pieza que incumple el contrato es `SQLite`, porque las otras persistencias de
 
 Con ella, `python probar.py todas` termina con `0 fallan` (`288 productos probados en 3.0 s, 0 fallan` en un ordenador con Windows).
 
+Después de la corrección, `python rendimiento.py` ya no omite ningún producto. Esta es la salida de una ejecución en el mismo ordenador con Windows que la tabla 10.2.
+
+```
+aprendizaje 40 productos, validación 40
+término         ms   intervalo del 95 %
+base          -0.4      -3.2 a     2.0
+Web           -1.0      -3.0 a     1.1
+JSON          80.9      78.5 a    83.2
+SQLite       461.2     458.1 a   464.3
+Correo        -0.2      -2.6 a     1.9
+Telegram      -0.0      -2.7 a     3.0
+CSV           -0.2      -2.0 a     2.1
+PDF           -0.8      -3.2 a     1.4
+OAuth          2.3      -1.2 a     7.4
+EN             1.5      -0.3 a     3.7
+error relativo mediano en validación 1%
+```
+
+Los milisegundos dependen de la máquina y cambian un poco en cada ejecución. Lo que se mantiene es que SQLite pesa varias veces más que JSON, JSON mucho más que el resto y que la base y las demás características quedan en unos pocos milisegundos, con intervalos que contienen el cero o se quedan muy cerca de él. El modelo es parecido al de la tabla 10.2, pero ahora incluye productos con SQLite y Telegram, que antes no se podían medir.
+
 ## E10.1
 
 ```python

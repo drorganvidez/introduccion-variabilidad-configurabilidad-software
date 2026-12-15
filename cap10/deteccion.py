@@ -4,9 +4,13 @@ al menos un producto que falla? Se repite con 500 semillas.
 Uso: python deteccion.py
 """
 import random
+import sys
 from math import comb
 
 from comun import cargar, probar
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 fm = cargar()
 todas = fm.configurations()

@@ -4,6 +4,9 @@ Uso: python analiza.py ../modelos/gestor-tareas.uvl
 """
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 from flamapy.interfaces.python.flamapy_feature_model import (
     FLAMAFeatureModel)
 

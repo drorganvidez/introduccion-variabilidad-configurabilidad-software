@@ -17,6 +17,9 @@ pequeños como el del gestor, no para el kernel completo.
 import re
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 
 class Nodo:
     def __init__(self, nombre, tipo):

@@ -62,3 +62,64 @@ fm.coverage(t3, 3)    # 1.0
 La muestra 3-wise tiene 32 productos, 19 más que la 2-wise, y cubre también todos los pares, como cualquier muestra 3-wise, porque cada par está contenido en alguna terna válida.
 
 Crece tanto porque el número de combinaciones que cubrir se dispara. Con 20 características hay 8 · C(20, 3) = 9 120 ternas en teoría y **5 944** válidas en el gestor, frente a 593 pares válidos. Cada producto cubre C(20, 3) = 1 140 ternas, pero muchas de las que quedan sin cubrir solo aparecen en unos pocos productos, y el algoritmo tiene que ir a buscarlas una a una.
+
+## Práctica
+
+`python contar.py` en `cap06` da exactamente esto (los milisegundos cambian
+de una máquina a otra).
+
+```
+estimación sin restricciones: 576
+sat: 288 configuraciones en 1.7 ms
+bdd: 288 configuraciones en 4.0 ms
+configuraciones por número de características:
+   7 características: 6
+   9 características: 38
+  10 características: 10
+  11 características: 76
+  12 características: 46
+  13 características: 52
+  14 características: 48
+  15 características: 12
+```
+
+`python replicar.py k` cuenta 288, 82 944, 288⁵ = 1 981 355 655 168 y
+288²⁰ productos para k igual a 1, 2, 5 y 20. Los tiempos del BDD dependen de
+la máquina. En una ejecución de referencia fueron 0,00 s, 0,01 s, 0,03 s y
+0,30 s. Lo que tiene que repetirse es que crecen despacio mientras el número
+de productos se dispara. SAT solo se intenta con k = 1 y k = 2, y con k = 2
+tardó 14,45 s en la misma máquina. Cada ejecución deja un fichero
+`familia-k.uvl` en la carpeta, que puedes borrar.
+
+Para la parte de UVLHub no hay una cifra única, porque depende del modelo
+que elijas. Este script compara la muestra 2-wise con una aleatoria del
+mismo tamaño. Guárdalo en `cap06` y pásale la ruta del modelo.
+
+```python
+import random
+import sys
+
+from comun import cargar
+
+fm = cargar(sys.argv[1] if len(sys.argv) > 1 else "gestor-tareas.uvl")
+pares = fm.t_wise_sampling(2)
+random.seed(1)
+azar = fm.sampling(len(pares))
+print("productos", len(pares))
+print("cobertura 2-wise de la muestra t-wise", fm.coverage(pares, 2))
+print("cobertura 2-wise de la muestra aleatoria",
+      round(fm.coverage(azar, 2), 3))
+```
+
+Con el gestor da 13 productos, cobertura 1.0 para la muestra 2-wise y 0.904
+para la aleatoria. Con tu modelo la muestra 2-wise debe dar 1.0 y la
+aleatoria algo menos. `coverage` acepta las dos muestras aunque `sampling`
+devuelve diccionarios y `t_wise_sampling` objetos `Configuration`. Si
+necesitas las características elegidas de cualquiera de las dos, usa la
+función `seleccionadas` de `comun.py`.
+
+Si cada producto tarda diez minutos en compilarse, probar los 13 productos
+de la muestra 2-wise del gestor lleva poco más de dos horas, y probar los
+288, dos días. Con un modelo de UVLHub la diferencia suele ser mucho mayor,
+y la muestra 2-wise es la opción razonable. La aleatoria solo compensa si
+quieres estimar qué fracción de la línea falla.

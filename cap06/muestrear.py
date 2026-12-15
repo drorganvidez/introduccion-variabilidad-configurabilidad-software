@@ -4,8 +4,12 @@ Uso: python muestrear.py
 """
 import random
 import statistics
+import sys
 
 from comun import cargar, pares_cubiertos
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 fm = cargar()
 todas = fm.configurations()

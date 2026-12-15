@@ -4,13 +4,7 @@ Material del capítulo 10. Contiene una versión mínima y autocontenida del ges
 
 ## Preparar el entorno
 
-Probado con flamapy 2.9.0, numpy 2.5 y Python 3.12. Con Python 3.13 o posterior pip intenta compilar `python-sat` y falla si no tienes un compilador de C, así que conviene usar 3.12.
-
-```
-python -m venv venv
-venv/Scripts/activate        # en Linux o macOS, source venv/bin/activate
-pip install -r requirements.txt
-```
+Este capítulo no tiene instalación propia. Usa el entorno `.venv` que se crea en la raíz del material siguiendo el `README.md` de la raíz, con `pip install -r requirements.txt`, que ya instala flamapy 2.9.0 y numpy. Actívalo y entra en esta carpeta con `cd cap10`. Todos los scripts se ejecutan desde aquí.
 
 ## Ficheros
 
@@ -22,7 +16,7 @@ pip install -r requirements.txt
 | `probar.py 2wise` | Prueba una muestra 2-wise, muestra las características comunes a los fallos y cuenta los productos sanos que tienen cada una |
 | `probar.py aleatoria N [semilla]` | Prueba N productos elegidos de forma uniforme |
 | `deteccion.py` | Mide con qué frecuencia una muestra aleatoria contiene algún producto defectuoso |
-| `rendimiento.py [n]` | Mide el tiempo de una muestra de productos y aprende un modelo de influencia lineal |
+| `rendimiento.py [n]` | Mide el tiempo de una muestra de 2n productos (80 si no se indica), cinco veces cada uno, y aprende un modelo de influencia lineal con un intervalo para cada coeficiente |
 
 ## Práctica. Encontrar una interacción defectuosa en el gestor con muestreo 2-wise
 
@@ -32,6 +26,6 @@ pip install -r requirements.txt
 4. Ejecuta `python probar.py todas` y comprueba que no falla ningún producto.
 5. Ejecuta `python rendimiento.py` y comprueba que ya no se omite ninguno.
 
-Los tiempos de `rendimiento.py` dependen de tu máquina. Lo importante es qué términos pesan y cuáles quedan por debajo del ruido.
+`rendimiento.py` tarda alrededor de un minuto. Sus tiempos dependen de tu máquina y cambian un poco en cada ejecución. Lo importante es qué términos pesan y cuáles quedan por debajo del ruido. La salida esperada después de corregir el error está en las soluciones.
 
 Las soluciones de los ejercicios están en `../soluciones/cap10.md`.

@@ -3,30 +3,30 @@ namespace GestorTareas
 features
     Gestor
         mandatory
-            Interfaz
+            Interfaz {abstract}
                 alternative
                     CLI
                     Web
-            Persistencia
+            Persistencia {abstract}
                 alternative
                     Memoria
                     JSON
                     SQLite
                     PostgreSQL
-            Idioma
+            Idioma {abstract}
                 alternative
                     ES
                     EN
         optional
-            Autenticacion
+            Autenticacion {abstract}
                 alternative
                     UsuarioPassword
                     OAuth
-            Notificaciones
+            Notificaciones {abstract}
                 or
                     Correo
                     Telegram
-            Exportacion
+            Exportacion {abstract}
                 or
                     CSV
                     PDF

@@ -18,7 +18,9 @@ capítulo 13.
 
 ## Uso
 
-Necesitas Python 3.11 o posterior.
+No necesita nada que no traiga Python. Usa el entorno `.venv` de la raíz
+del material, el del `README.md` de la raíz, y ejecuta las órdenes desde
+esta carpeta, `gestor`.
 
 ```
 python -m gestor nueva "regar las plantas"
@@ -38,7 +40,8 @@ anterior.
    `GESTOR_IDIOMA`.
 4. Argumentos `--persistencia`, `--ruta` e `--idioma`.
 
-Ejemplo de `gestor.toml`.
+El material no trae ningún `gestor.toml`. Si quieres uno, créalo en esta
+carpeta. Este es un ejemplo.
 
 ```toml
 persistencia = "sqlite"
@@ -46,9 +49,14 @@ ruta = "mis-tareas.db"
 idioma = "en"
 ```
 
+Una clave que no sea `persistencia`, `ruta` o `idioma`, por ejemplo una mal
+escrita como `idoma`, hace que el gestor se niegue a arrancar y diga cuál
+es.
+
 ## Pruebas
 
+pytest ya viene en el `requirements.txt` de la raíz.
+
 ```
-pip install pytest
 python -m pytest
 ```

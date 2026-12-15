@@ -1,8 +1,10 @@
 # Soluciones del capítulo 9
 
-Las cifras se obtuvieron con flamapy 2.9.0, Kconfiglib 14.1 y la versión 7.4-rc7 del kernel, descargada el 15 de diciembre de 2026.
+Las cifras se obtuvieron con flamapy 2.9.0, Kconfiglib 14.1.0 y la versión 7.4-rc7 del kernel, descargada el 15 de diciembre de 2026.
 
 ## Práctica
+
+Las órdenes se lanzan desde la carpeta `cap09`, con el clon parcial del kernel en `cap09/linux`.
 
 ```bash
 python contar_kconfig.py linux
@@ -97,11 +99,16 @@ config C
 	bool "C"
 ```
 
+Si el fichero se llama `Kconfig` y las órdenes se lanzan desde su carpeta, la salida es esta.
+
 ```
 $ alldefconfig
+Configuration saved to '.config'
 $ setconfig A=y
+Loaded configuration '.config'
 warning: B (defined at Kconfig:5) has direct dependencies C with value n, but is currently being y-selected by the following symbols:
  - A (defined at Kconfig:1), with value y, direct dependencies y (value: y)
+Configuration saved to '.config'
 ```
 
 El `.config` resultante tiene `CONFIG_A=y`, `CONFIG_B=y` y `C` desactivado, una configuración que viola `depends on C`. Kconfiglib avisa, pero escribe la configuración. Para evitarlo, `A` debería declarar también `depends on C`, o seleccionar `C`.

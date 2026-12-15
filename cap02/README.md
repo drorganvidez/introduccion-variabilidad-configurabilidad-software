@@ -6,4 +6,4 @@ La tabla de características del gestor de tareas, en «Cómo usar este libro»,
 
 Puedes partir de `binding-time.md`, que tiene la tabla vacía.
 
-Las soluciones de los ejercicios están en `../soluciones/cap02.md`.
+Las soluciones de los ejercicios y una respuesta posible de la práctica están en `../soluciones/cap02.md`.

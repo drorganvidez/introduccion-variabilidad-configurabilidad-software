@@ -121,3 +121,40 @@ def test_solo_lectura(aqui):
                                      "activo": True}})
     assert main(["nueva", "x"]) == 2
     assert main(["lista"]) == 0
+
+
+def test_sin_flags_no_arranca(aqui, capsys):
+    assert main(["--usuario", "luis", "lista"]) == 2
+    assert "flags.json" in capsys.readouterr().err
+    (aqui / "flags.json").write_text("{roto")
+    assert main(["lista"]) == 2
+    assert "no es un JSON válido" in capsys.readouterr().err
+
+
+def test_clave_mal_escrita(aqui, capsys):
+    escribir_flags({})
+    (aqui / "gestor.toml").write_text('idoma = "en"\n')
+    assert main(["lista"]) == 2
+    assert "idoma" in capsys.readouterr().err
+
+
+def test_plugin_desinstalado(aqui, capsys):
+    escribir_flags({})
+    (aqui / "plugins.json").write_text('["csv", "fantasma"]')
+    assert main(["lista"]) == 0
+    err = capsys.readouterr().err
+    assert "fantasma" in err and "no está instalado" in err
+    assert main(["desactiva", "fantasma"]) == 0
+    assert json.loads((aqui / "plugins.json").read_text()) == ["csv"]
+
+
+def test_pdf_con_euro(aqui):
+    p = Plugins()
+    p.activar("pdf")
+    p.exportar("pdf", [Tarea(1, "pagar 10 €"), Tarea(2, "año 😀")],
+               "t.pdf")
+    datos = open("t.pdf", "rb").read()
+    assert b"pagar 10 \x80" in datos and b"a\xf1o ?" in datos
+    longitud = int(datos.split(b"/Length ")[1].split()[0])
+    flujo = datos.split(b">>\nstream\n")[1].split(b"\nendstream")[0]
+    assert len(flujo) == longitud

@@ -31,7 +31,7 @@ flamapy da 48 con el modelo `modelos/reloj.uvl` y 64 si se borra la restricción
 
 ## E5.3
 
-Una característica falsa opcional aparece en todos los productos aunque el árbol la declare opcional. Basta con que una restricción la exija a partir de algo obligatorio (`e5-3-falsa-opcional.uvl`).
+Una característica falsa opcional es la que el árbol no declara obligatoria pero aparece en todos los productos en los que aparece su padre. Si su padre es la raíz, eso equivale a aparecer en todos los productos. Basta con que una restricción la exija a partir de algo obligatorio (`e5-3-falsa-opcional.uvl`).
 
 ```
 features
@@ -63,7 +63,7 @@ constraints
     Temas => Terminal
 ```
 
-flamapy devuelve `['Registro']` como falsa opcional en el primero y `['Temas']` como muerta en el segundo.
+flamapy devuelve `['Registro']` como falsa opcional en el primero y `['Temas']` como muerta en el segundo. `fm.explain_false_optional("Registro")` señala la relación obligatoria de `Nucleo` y la restricción `Nucleo => Registro`.
 
 ## E5.4
 
@@ -73,7 +73,7 @@ El script `cap05/muertas.py` recorre un directorio de forma recursiva, analiza c
 python muertas.py ruta/al/conjunto/de/uvlhub
 ```
 
-Sobre las carpetas del repositorio encuentra dos modelos, `modelos/gestor-muertas.uvl` con Web, Memoria y OAuth, y `soluciones/modelos/e5-3-muerta.uvl` con Temas.
+Sobre las carpetas del repositorio encuentra dos modelos, `modelos/gestor-muertas.uvl` con Web, Memoria y OAuth, y `soluciones/modelos/e5-3-muerta.uvl` con Temas. Informa aparte de `modelos/gestor-vacio.uvl`, que no admite ningún producto y en el que, por tanto, todas las características están muertas. Sin argumento, el script muestra cómo se usa.
 
 ## E5.5
 
@@ -89,4 +89,14 @@ Con las restricciones `Notificaciones` y `CLI` añadidas, el modelo `modelos/ges
 - Memoria muere porque las notificaciones son obligatorias y `Notificaciones => !Memoria`.
 - OAuth muere porque exige Web, que ya está muerta.
 
-Las configuraciones pasan de 288 a 96. El script `cap05/explica.py` imprime las explicaciones que da flamapy, que coinciden con este razonamiento. flamapy marca además como falsas opcionales a Notificaciones, a CLI y a UsuarioPassword, porque al morir OAuth es la única autenticación posible.
+Las configuraciones pasan de 288 a 96. El script `cap05/explica.py` imprime las explicaciones que da flamapy, que coinciden con este razonamiento.
+
+```
+Web
+    (alternative) Interfaz[1,1]CLI Web
+    (Constraint 4) CLI
+```
+
+La primera línea es el grupo alternativo de la interfaz y la segunda, la quinta restricción del fichero, porque flamapy las numera desde cero.
+
+flamapy marca además como falsas opcionales a Notificaciones, a CLI y a UsuarioPassword. Notificaciones y CLI están en todos los productos. UsuarioPassword solo está en 48 de los 96, pero está en todos los que tienen autenticación, porque al morir OAuth es la única autenticación posible. Por eso cuenta como falsa opcional aunque no esté en todos los productos.

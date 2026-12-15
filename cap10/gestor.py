@@ -10,8 +10,12 @@ import io
 import json
 import os
 import sqlite3
+import sys
 from dataclasses import dataclass
 from datetime import date
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 TEXTOS = {
     "ES": {"nueva": "Nueva tarea", "vence": "vence el"},

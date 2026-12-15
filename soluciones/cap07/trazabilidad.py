@@ -5,6 +5,9 @@ Uso: python trazabilidad.py MODELO.uvl CARPETA_CARACTERISTICAS
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 GRUPOS = {"mandatory", "optional", "alternative", "or"}
 
 
@@ -35,9 +38,19 @@ def comprobar(modelo, carpeta, padre="Notificaciones"):
 
 
 if __name__ == "__main__":
-    sin_modulo, sin_caracteristica = comprobar(*sys.argv[1:3])
+    if len(sys.argv) != 3:
+        sys.exit("Uso: python trazabilidad.py MODELO.uvl "
+                 "CARPETA_CARACTERISTICAS")
+    modelo, carpeta = sys.argv[1:3]
+    for ruta in (Path(modelo), Path(carpeta)):
+        if not ruta.exists():
+            sys.exit(f"error. no existe {ruta}")
+    sin_modulo, sin_caracteristica = comprobar(modelo, carpeta)
     for n in sin_modulo:
         print(f"falta el módulo de la característica {n}")
     for n in sin_caracteristica:
         print(f"el módulo {n} no corresponde a ninguna característica")
+    if not sin_modulo and not sin_caracteristica:
+        print("todo cuadra. Cada hija de Notificaciones tiene su módulo "
+              "y no sobra ninguno")
     sys.exit(1 if sin_modulo or sin_caracteristica else 0)
