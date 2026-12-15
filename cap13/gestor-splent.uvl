@@ -1,7 +1,9 @@
 features
     gestor_spl
         mandatory
-            auth {org 'tu-org', package 'splent_feature_auth'}
+            auth {org 'splent-io', package 'splent_feature_auth'}
+            session_filesystem {org 'splent-io',
+                package 'splent_feature_session_filesystem'}
             tasks {org 'tu-org', package 'splent_feature_tasks'}
         optional
             tasks_priority {org 'tu-org',

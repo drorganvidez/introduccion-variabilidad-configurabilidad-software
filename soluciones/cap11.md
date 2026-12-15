@@ -17,21 +17,49 @@ done
 | refactor | 288 | 0 | 0 | refactorización |
 | sin-memoria | 384 | 32 | 128 | arbitraria |
 
-Con la restricción `Telegram => Web` en el modelo de la línea, `product:validate` acepta el producto con Telegram y la interfaz web y rechaza el de Telegram con la línea de órdenes en la fase que comprueba la configuración contra el modelo. Los 64 productos perdidos son exactamente los que llevan Telegram y CLI. Como la edición es una especialización, la nueva versión de la característica de notificaciones es una versión mayor.
+Los 64 productos perdidos son exactamente los que llevan Telegram y CLI. Como la edición es una especialización, la nueva versión de la característica de notificaciones es una versión mayor.
+
+La línea SPLENT del capítulo 13 no tiene Telegram ni interfaces, así que allí se ensaya una especialización equivalente sobre una copia del modelo. Desde `gestor_full` seleccionado:
 
 ```bash
-splent feature:release splent_feature_notify --dry-run --bump major
+cp splent_spl_gestor/gestor_spl.uvl /tmp/v2.uvl
+printf '    notify_mail => tasks_priority\n' >> /tmp/v2.uvl
+splent product:validate --only config --model /tmp/v2.uvl
+splent product:validate --only config --model /tmp/v2.uvl \
+    --features auth,session_filesystem,tasks,notify_mail
 ```
 
-El nombre de la característica depende de cómo la llamaras en la práctica del capítulo 13. Un fichero de cambios razonable diría algo así.
+El producto completo sigue siendo válido. La segunda selección falla en la fase de configuración.
+
+```
+❌ Configuration is NOT satisfiable under UVL constraints
+   the constraint notify_mail => tasks_priority does not hold: notify_mail is selected, tasks_priority is not
+```
+
+El ensayo de la publicación no cambia nada. Con una característica recién creada, sin remoto ni credenciales, termina así.
+
+```bash
+splent feature:release splent_feature_notify_mail --dry-run --bump major
+```
+
+```
+version  0.0.1 -> 1.0.0 in [project].version of pyproject.toml
+Dry run. Nothing was changed: no file, no commit, no tag, nothing pushed or uploaded.
+A real release would be refused right now:
+  - the repository has no 'origin' remote
+  - forge: SPLENT_FORGE_TOKEN is not set
+  - pypi: PyPI credentials are not set
+```
+
+Por debajo de la 1.0.0, el número que anuncia un cambio incompatible es el menor, así que una característica que ya estuviera en la 0.x subiría de 0.4.2 a 0.5.0. Un fichero de cambios razonable diría algo así.
 
 ```
 ## 2.0.0
-Cambio incompatible. Telegram necesita la interfaz web para recibir
-mensajes. Los productos con Telegram y la interfaz de línea de
-órdenes dejan de ser válidos. Si usas uno, quita Telegram o cambia
-a la interfaz web antes de fijar esta versión. Si no usas Telegram,
-no tienes que hacer nada.
+Cambio incompatible. Las notificaciones por correo necesitan la
+prioridad de las tareas. Los productos con notify_mail y sin
+tasks_priority dejan de ser válidos. Si usas uno, añade
+tasks_priority antes de fijar esta versión. Si no usas
+notify_mail, no tienes que hacer nada.
 ```
 
 ## E11.1

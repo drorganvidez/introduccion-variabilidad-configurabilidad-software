@@ -1,6 +1,6 @@
 # Introducción a la configurabilidad y variabilidad del software
 
-Material para el lector del libro *Introducción a la configurabilidad y variabilidad del software*, de David Romero Organvídez (Universidad de Sevilla, grupo DiversoLab).
+Material para el lector del libro *Introducción a la configurabilidad y variabilidad del software*, de David Romero Organvídez (Universidad de Sevilla, grupo Diverso Lab).
 
 Aquí están los modelos UVL, los scripts, los ficheros de partida de las prácticas y las soluciones de los ejercicios. El texto del libro no forma parte de este repositorio.
 

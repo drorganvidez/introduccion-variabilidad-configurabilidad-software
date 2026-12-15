@@ -1,0 +1,26 @@
+features
+    Hamburguesa
+        mandatory
+            Pan
+                alternative
+                    Brioche
+                    Integral
+            Carne
+                alternative
+                    Ternera
+                    Pollo
+                    Vegana
+        optional
+            Extras
+                or
+                    Aguacate
+                    Cebolla
+                    Bacon
+            Salsa
+                alternative
+                    Barbacoa
+                    Mostaza
+
+constraints
+    Vegana => !Bacon
+    Pollo => Mostaza
