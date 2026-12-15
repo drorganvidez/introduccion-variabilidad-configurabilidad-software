@@ -1,0 +1,18 @@
+features
+    Git
+        optional
+            Firma
+                mandatory
+                    Formato
+                        alternative
+                            OpenPGP
+                            X509
+                            SSH
+                optional
+                    FirmarCommits
+                    FirmarEtiquetas
+            ClaveDeFirma
+            PullConRebase
+
+constraints
+    SSH => ClaveDeFirma

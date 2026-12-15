@@ -1,0 +1,16 @@
+features
+    Paella
+        mandatory
+            Arroz
+            Caldo
+            Proteina
+                alternative
+                    Pollo
+                    Marisco
+                    Verduras
+        optional
+            Alcachofa
+            Garrofon
+
+constraints
+    Garrofon => Pollo

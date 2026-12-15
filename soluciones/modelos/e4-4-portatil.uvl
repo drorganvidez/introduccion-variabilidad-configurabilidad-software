@@ -1,0 +1,23 @@
+include
+    Arithmetic.aggregate-function
+    Type
+
+features
+    Portatil
+        mandatory
+            Procesador
+                alternative
+                    Basico {Precio 300}
+                    Potente {Precio 550}
+            Memoria
+                alternative
+                    GB16 {Precio 80}
+                    GB32 {Precio 160}
+            Integer Presupuesto
+        optional
+            GraficaDedicada {Precio 400}
+            PantallaOLED {Precio 200}
+
+constraints
+    sum(Precio) <= Presupuesto
+    GraficaDedicada => Potente

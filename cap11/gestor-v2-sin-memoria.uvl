@@ -1,0 +1,35 @@
+namespace GestorTareas
+
+features
+    Gestor
+        mandatory
+            Interfaz
+                alternative
+                    CLI
+                    Web
+            Persistencia
+                alternative
+                    PostgreSQL
+                    JSON
+                    SQLite
+            Idioma
+                alternative
+                    ES
+                    EN
+        optional
+            Autenticacion
+                alternative
+                    UsuarioPassword
+                    OAuth
+            Notificaciones
+                or
+                    Correo
+                    Telegram
+            Exportacion
+                or
+                    CSV
+                    PDF
+
+constraints
+    Web => Autenticacion
+    OAuth => Web

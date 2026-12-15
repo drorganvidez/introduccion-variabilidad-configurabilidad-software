@@ -1,0 +1,9 @@
+features
+    Sistema
+        mandatory
+            Nucleo
+        optional
+            Registro
+
+constraints
+    Nucleo => Registro

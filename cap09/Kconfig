@@ -1,0 +1,89 @@
+mainmenu "Gestor de tareas"
+
+choice
+	prompt "Interfaz"
+	default INTERFAZ_CLI
+
+config INTERFAZ_CLI
+	bool "Linea de ordenes"
+
+config INTERFAZ_WEB
+	bool "Web"
+	select AUTENTICACION
+
+endchoice
+
+choice
+	prompt "Persistencia"
+	default PERSISTENCIA_JSON
+
+config PERSISTENCIA_MEMORIA
+	bool "Memoria"
+
+config PERSISTENCIA_JSON
+	bool "Fichero JSON"
+
+config PERSISTENCIA_SQLITE
+	bool "SQLite"
+
+endchoice
+
+choice
+	prompt "Idioma"
+	default IDIOMA_ES
+
+config IDIOMA_ES
+	bool "Espanol"
+
+config IDIOMA_EN
+	bool "Ingles"
+
+endchoice
+
+config AUTENTICACION
+	bool "Autenticacion"
+	help
+	  Exige iniciar sesion. La interfaz web la activa siempre.
+
+choice
+	prompt "Metodo de autenticacion"
+	depends on AUTENTICACION
+	default AUTH_USUARIO_PASSWORD
+
+config AUTH_USUARIO_PASSWORD
+	bool "Usuario y contrasena"
+
+config AUTH_OAUTH
+	bool "OAuth"
+	depends on INTERFAZ_WEB
+
+endchoice
+
+config NOTIFICACIONES
+	bool "Notificaciones"
+	depends on !PERSISTENCIA_MEMORIA
+
+config CORREO
+	bool "Correo"
+	depends on NOTIFICACIONES
+
+config TELEGRAM
+	bool "Telegram"
+	depends on NOTIFICACIONES
+
+config EXPORTACION
+	bool "Exportacion"
+
+config CSV
+	bool "CSV"
+	depends on EXPORTACION
+	default y
+
+config PDF
+	bool "PDF"
+	depends on EXPORTACION
+
+config MAX_TAREAS
+	int "Numero maximo de tareas por usuario"
+	range 10 10000
+	default 500

@@ -1,0 +1,32 @@
+features
+    Gestor
+        mandatory
+            Interfaz
+                alternative
+                    CLI
+                    Web
+            Persistencia
+                alternative
+                    Memoria
+                    JSON
+                    SQLite
+            Idioma
+                alternative
+                    ES
+                    EN
+        optional
+            Autenticacion
+                alternative
+                    UsuarioPassword
+                    OAuth
+            Notificaciones
+                or
+                    Correo
+                    Telegram
+            Exportacion
+                or
+                    CSV
+                    PDF
+
+constraints
+    OAuth => Web

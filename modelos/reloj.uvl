@@ -1,0 +1,18 @@
+features
+    Reloj
+        mandatory
+            Pantalla
+                alternative
+                    Tactil
+                    Estandar
+        optional
+            Pago
+            GPS
+            Sensores
+                or
+                    Pulso
+                    Sueno
+                    Oxigeno
+
+constraints
+    Pago => Tactil

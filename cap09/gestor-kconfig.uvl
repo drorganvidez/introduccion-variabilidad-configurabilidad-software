@@ -1,0 +1,36 @@
+features
+    Gestor
+        mandatory
+            Interfaz
+                alternative
+                    INTERFAZ_CLI
+                    INTERFAZ_WEB
+            Persistencia
+                alternative
+                    PERSISTENCIA_MEMORIA
+                    PERSISTENCIA_JSON
+                    PERSISTENCIA_SQLITE
+            Idioma
+                alternative
+                    IDIOMA_ES
+                    IDIOMA_EN
+        optional
+            AUTENTICACION
+                mandatory
+                    Metodo_de_autenticacion
+                        alternative
+                            AUTH_USUARIO_PASSWORD
+                            AUTH_OAUTH
+            NOTIFICACIONES
+                optional
+                    CORREO
+                    TELEGRAM
+            EXPORTACION
+                optional
+                    CSV
+                    PDF
+
+constraints
+    INTERFAZ_WEB => AUTENTICACION
+    AUTH_OAUTH => INTERFAZ_WEB
+    NOTIFICACIONES => !PERSISTENCIA_MEMORIA

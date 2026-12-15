@@ -1,0 +1,17 @@
+features
+    gestor_spl
+        mandatory
+            auth {org 'tu-org', package 'splent_feature_auth'}
+            tasks {org 'tu-org', package 'splent_feature_tasks'}
+        optional
+            tasks_priority {org 'tu-org',
+                            package 'splent_feature_tasks_priority'}
+            export_csv {org 'tu-org',
+                        package 'splent_feature_export_csv'}
+            notify_mail {org 'tu-org',
+                         package 'splent_feature_notify_mail'}
+
+constraints
+    tasks => auth
+    tasks_priority => tasks
+    export_csv => tasks
