@@ -35,6 +35,13 @@ Debe decir que el modelo es satisfacible y que tiene 288 configuraciones. El avi
 
 El capítulo 13 usa SPLENT, que necesita Docker y funciona en Linux, macOS o WSL. Su instalación está en el propio capítulo y en https://docs.splent.io.
 
+## Recursos para seguir
+
+- [UVL](https://uvl-ecosystem.org), la web oficial del lenguaje, con la gramática y el catálogo de herramientas.
+- [Marketplace de SPLENT](https://marketplace.splent.io), con características y líneas de producto reutilizables y un configurador en el navegador.
+- [Variabilidad software y pensamiento computacional](https://diversolab.us.es/rea-variabilidad/), recurso educativo abierto de Diverso Lab.
+- [Test de pensamiento en variabilidad](https://diversolab.us.es/tvt/), diez preguntas para medir cómo razonas sobre la variabilidad.
+
 ## Licencia
 
 El código y los modelos de este repositorio se distribuyen con licencia MIT, cuyo texto está en `LICENSE`. El texto del libro se publica con licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0).

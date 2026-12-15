@@ -116,3 +116,13 @@ Las dos ideas modifican un programa base sin copiarlo. Un delta de la programaci
 Una refinadora de SPLENT es más restrictiva. Solo toca lo que la característica base declaró extensible en su contrato, no puede sobrescribir un atributo que ya existe y no admite cadenas en las que una refinadora refina a otra. A cambio, esas limitaciones permiten validar el refinamiento antes de arrancar, comparando contratos.
 
 Lo que un delta puede hacer y una refinadora no es, por tanto, eliminar elementos del programa base, cambiar partes que el base no ofreció como extensibles y encadenarse con otros deltas.
+
+## E13.7
+
+La respuesta depende de las dos características que elijas. Lo que hay que mirar en cada página es el arquetipo y qué aporta la característica. Una de arquetipo service tiene lógica pero no interfaz, como un envío de correo. Una de arquetipo light tiene interfaz pero no tablas propias, como un panel.
+
+En el ciclo de vida ninguna de las dos tiene tablas propias, así que ninguna tiene migraciones y las dos siguen el camino del ejercicio E13.5, sin pasar por `migrated`. La diferencia no está en el ciclo sino en lo que aportan al producto. La light añade algo que el usuario ve en la interfaz, y la service ofrece lógica que usan otras características sin que tenga pantalla propia.
+
+## Práctica del marketplace
+
+No tiene una única solución. Comprueba tres cosas. Las características que el configurador marca por ti antes de elegir nada deben coincidir con las características núcleo que da flamapy sobre el UVL descargado. Cada característica que el configurador marca o descarta después de una elección debe poder explicarse con una rama del árbol o una restricción del modelo. Y el producto que crean los comandos debe arrancar con exactamente las características que elegiste, cosa que puedes ver con `splent feature:status`.
