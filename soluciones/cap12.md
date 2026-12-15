@@ -52,4 +52,4 @@ Ejemplo de propuesta.
 - Método. Quitar las restricciones del modelo, añadir las características una a una con `spl:add-feature` y comparar las restricciones deducidas con las originales. Medir cuántas coinciden, cuántas faltan y cuántas sobran.
 - Criterio. La respuesta es sí si las deducidas cubren al menos la mayoría de las originales y ninguna de las que sobran prohíbe un producto que se use. Fija el umbral antes de mirar los datos.
 
-Una buena propuesta para un trabajo de fin de grado cabe en un semestre, usa datos que ya existen y tiene un criterio de éxito decidido de antemano.
+Una buena propuesta para un trabajo de fin de ciclo o de grado cabe en un semestre, usa datos que ya existen y tiene un criterio de éxito decidido de antemano.
