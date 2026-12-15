@@ -26,6 +26,6 @@ Este capítulo no tiene instalación propia. Usa el entorno `.venv` que se crea 
 4. Ejecuta `python probar.py todas` y comprueba que no falla ningún producto.
 5. Ejecuta `python rendimiento.py` y comprueba que ya no se omite ninguno.
 
-`rendimiento.py` tarda alrededor de un minuto. Sus tiempos dependen de tu máquina y cambian un poco en cada ejecución. Lo importante es qué términos pesan y cuáles quedan por debajo del ruido. La salida esperada después de corregir el error está en las soluciones.
+`rendimiento.py` tarda de uno a tres minutos, según el ordenador y según se omitan o no los productos con el error. Sus tiempos dependen de tu máquina y cambian un poco en cada ejecución. Lo importante es qué términos pesan y cuáles quedan por debajo del ruido. La salida esperada después de corregir el error está en las soluciones.
 
 Las soluciones de los ejercicios están en `../soluciones/cap10.md`.

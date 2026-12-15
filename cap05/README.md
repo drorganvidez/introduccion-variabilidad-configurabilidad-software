@@ -7,7 +7,7 @@ Los scripts usan flamapy 2.9.0 con Python 3.12, como explica el README raíz. Ej
 | `analiza.py` | Satisfacibilidad, número de configuraciones, núcleo, muertas y falsas opcionales de un modelo |
 | `explica.py` | Explica por qué muere cada característica muerta de un modelo |
 | `diagnostico.py` | Da un conflicto mínimo y los diagnósticos de un modelo que no admite ningún producto |
-| `muertas.py` | Recorre un directorio y lista los modelos con características muertas (ejercicio E5.4) |
+| `muertas.py` | Recorre un directorio y lista los modelos con características muertas (ejercicio E5.4). También acepta un solo fichero `.uvl` |
 | `cli-oauth.csvconf` | Configuración parcial con CLI y OAuth para `flamapy satisfiable_configuration` |
 | `telegram.csvconf` | Configuración parcial con Telegram para `flamapy commonality` |
 
@@ -34,8 +34,9 @@ flamapy satisfiable_configuration modelos/gestor-tareas.uvl cap05/cli-oauth.csvc
 flamapy commonality modelos/gestor-tareas.uvl cap05/telegram.csvconf
 flamapy plan configurations_number modelos/gestor-tareas.uvl
 flamapy configurations_number modelos/gestor-tareas.uvl --backend sat -v
+flamapy configurations_number modelos/smartwatch-acotado.uvl --backend z3
 ```
 
-Las opciones `--backend` y `-v` van detrás del nombre de la suborden. Escritas delante, flamapy responde con un error.
+Las opciones `--backend` y `-v` se escriben después del nombre de la suborden, y lo más cómodo es ponerlas al final. Escritas delante de la suborden, flamapy responde con un error. Cada orden va en una sola línea, así que se pueden pegar igual en Bash y en PowerShell.
 
 La documentación oficial de flamapy está en https://docs.flamapy.org.

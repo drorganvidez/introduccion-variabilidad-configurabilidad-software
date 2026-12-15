@@ -10,7 +10,11 @@ Cada capítulo tiene su carpeta, de `cap01` a `cap13`, con un `README.md` que re
 
 La carpeta `modelos` reúne todos los modelos UVL que aparecen en el libro. Los scripts de los capítulos los leen con rutas relativas como `../modelos/gestor-tareas.uvl`, así que se ejecutan desde la carpeta de su capítulo.
 
-La carpeta `soluciones` tiene un fichero por capítulo con las soluciones completas de los ejercicios y de las prácticas, y una subcarpeta `modelos` con los modelos que aparecen en ellas. El apéndice E del libro recoge solo una selección, de los capítulos 1 a 5 y 13.
+La carpeta `soluciones` tiene un fichero por capítulo con las soluciones completas de los ejercicios y de las prácticas, y una subcarpeta `modelos` con los modelos que aparecen en ellas. El apéndice E del libro recoge solo una selección, de los capítulos 1 a 6, 10, 11 y 13.
+
+La carpeta `autoevaluacion` tiene los modelos y los scripts del test de autoevaluación de los apéndices F y G, con su propio `README.md`.
+
+La carpeta `figuras` tiene todas las figuras del libro, cada una en PDF y en SVG, con un índice en su `README.md`. Puedes usarlas en clases, presentaciones y material propio, también modificadas, citando el libro.
 
 ## Instalación
 
@@ -38,6 +42,12 @@ pip install -r requirements.txt
 ```
 
 `requirements.txt` fija cuatro paquetes. flamapy analiza modelos de características desde el capítulo 5, kconfiglib lee ficheros Kconfig (capítulo 9), numpy ajusta el modelo de rendimiento (capítulo 10) y pytest ejecuta las pruebas de `cap07`, `cap08` y `gestor`. El exportador a Markdown del capítulo 8 es un paquete aparte que la práctica instala desde `cap08` con `pip install ./plugin-markdown`.
+
+pip instala además las dependencias de esos cuatro paquetes, unos veinte más, en la última versión que encuentre. `requirements-lock.txt` es el fichero de bloqueo del capítulo 11. Fija los 26 paquetes en las versiones con las que se comprobó el material en diciembre de 2026, con Python 3.12. Si dentro de un tiempo algo no funciona con `requirements.txt`, crea un entorno nuevo e instala desde el fichero de bloqueo.
+
+```
+pip install -r requirements-lock.txt
+```
 
 Para comprobar que todo funciona, analiza el modelo del gestor de tareas.
 
@@ -67,4 +77,4 @@ El capítulo 13 usa SPLENT, que necesita Docker y funciona en Linux, macOS o WSL
 
 ## Licencia
 
-El código y los modelos de este repositorio se distribuyen con licencia MIT, cuyo texto está en `LICENSE`. El texto del libro se publica con licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0).
+El código y los modelos de este repositorio se distribuyen con licencia MIT, cuyo texto está en `LICENSE`. El texto del libro y las figuras de la carpeta `figuras` se publican con licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0).

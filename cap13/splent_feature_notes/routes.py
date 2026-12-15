@@ -8,6 +8,10 @@ from splent_framework.services.service_locator import service_proxy
 
 notes_service = service_proxy("NotesService")
 
+# Campos propios del formulario. Los demás llegan por el hueco
+# notes.create.form_extra y se pasan al servicio sin mirarlos.
+FORM_BASE_FIELDS = {"csrf_token", "title", "body"}
+
 
 @notes_bp.route("/notes/", methods=["GET"])
 @login_required
@@ -21,6 +25,7 @@ def index():
 @login_required
 def create():
     if request.method == "POST":
-        notes_service.create_note(current_user.id, request.form["title"], request.form.get("body", ""))
+        extra = {k: v for k, v in request.form.items() if k not in FORM_BASE_FIELDS}
+        notes_service.create_note(current_user.id, request.form["title"], request.form.get("body", ""), **extra)
         return redirect(url_for("notes.index"))
     return render_template("notes/create.html")

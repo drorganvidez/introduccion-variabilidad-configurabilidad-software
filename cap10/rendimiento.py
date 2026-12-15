@@ -6,7 +6,9 @@ Mide 2n productos (80 si no se indica). Aprende con la primera
 mitad y valida con la segunda.
 
 Cada producto se ejecuta una vez para calentar y después se mide
-REPETICIONES veces, en rondas, y se usa la mediana. Los productos
+REPETICIONES veces, en rondas, y se usa la mediana. Las dos mitades
+se miden en las mismas rondas, para que una racha de carga del
+ordenador afecte por igual al aprendizaje y a la validación. Los productos
 que fallan por el error del capítulo se omiten. Los coeficientes
 se ajustan por mínimos cuadrados y el intervalo de cada uno sale
 de repetir el ajuste con 1000 remuestreos de los productos.
@@ -49,13 +51,16 @@ def una_vez(sel):
 
 
 def medir_muestra(muestra):
-    validos = []
-    for sel in muestra:           # calentamiento, y descarta los que fallan
+    """Matriz de diseño, medianas y posición en la muestra de cada
+    producto que se ha podido medir."""
+    validos, posiciones = [], []
+    for k, sel in enumerate(muestra):  # calentamiento, descarta los que fallan
         try:
             una_vez(sel)
         except ValueError:
             continue
         validos.append(sel)
+        posiciones.append(k)
     tiempos = [[] for _ in validos]
     for _ in range(REPETICIONES):  # rondas, para repartir el ruido
         for t, sel in zip(tiempos, validos):
@@ -63,7 +68,7 @@ def medir_muestra(muestra):
     X = np.array([[1] + [int(o in sel) for o in OPCIONES]
                   for sel in validos])
     y = np.array([statistics.median(t) for t in tiempos])
-    return X, y
+    return X, y, np.array(posiciones)
 
 
 def ajustar(X, y):
@@ -74,8 +79,10 @@ fm = cargar()
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 random.seed(7)
 muestra = [{f for f, v in c.items() if v} for c in fm.sampling(2 * n)]
-X, y = medir_muestra(muestra[:n])
-Xp, yp = medir_muestra(muestra[n:])
+X_todo, y_todo, pos = medir_muestra(muestra)
+aprende = pos < n
+X, y = X_todo[aprende], y_todo[aprende]
+Xp, yp = X_todo[~aprende], y_todo[~aprende]
 print(f"aprendizaje {len(y)} productos, validación {len(yp)}")
 
 beta = ajustar(X, y)

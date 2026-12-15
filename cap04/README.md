@@ -10,7 +10,9 @@ Todos están en `../modelos`.
 
 - `reloj.uvl` es el reloj inteligente de la figura 4.1.
 - `plan-cardinalidad.uvl` es el plan con cardinalidad `[1..2]`.
+- `tienda-cardinalidad.uvl` es la tienda con almacenes del listado 4.3. flamapy 2.9.0 no sabe contarla, como explica `../modelos/README.md`.
 - `smartwatch-aritmetico.uvl` es el reloj con atributos de potencia. Lee en `../modelos/README.md` qué ocurre al contar sus productos.
+- `smartwatch-acotado.uvl` es el mismo reloj con la restricción `Watt <= 12`.
 - `gestor-tareas.uvl` es el gestor de tareas completo.
 
 Las soluciones de los ejercicios, con sus modelos, están en `../soluciones/cap04.md` y `../soluciones/modelos`.

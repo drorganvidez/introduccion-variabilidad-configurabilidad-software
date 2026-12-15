@@ -1,0 +1,14 @@
+include
+    Boolean.group-cardinality
+    Arithmetic.feature-cardinality
+
+features
+    Tienda
+        mandatory
+            Almacen cardinality [1..3]
+        optional
+            Pago
+                [1..2]
+                    Tarjeta
+                    Transferencia
+                    Bizum

@@ -63,10 +63,12 @@ significa que ese exportador no tiene restricciones, así que la prueba los
 admite. Un flag declarado que nadie consulta, en cambio, siempre es un
 error o un resto olvidado.
 
-La prueba usa los exportadores instalados, así que necesita el plugin de
-Markdown, que se instala desde la carpeta `cap08` con
-`pip install ./plugin-markdown`. Sin él, `exportar_md` aparece como huérfano, que es justo lo que pasaría en producción si se
-desinstala un plugin y se olvida su flag.
+Los exportadores de terceros se cuentan a partir de los `pyproject.toml`
+que hay en `cap08`, no de lo que esté instalado. Así el resultado no cambia
+si el plugin de Markdown se ha desinstalado, como queda tras la sesión del
+capítulo. Si se borrara la carpeta `plugin-markdown` sin quitar
+`exportar_md` de `flags.json`, la prueba lo marcaría como huérfano, que es
+justo el resto que deja en producción un plugin retirado.
 
 ## E8.4. Opción o flag
 

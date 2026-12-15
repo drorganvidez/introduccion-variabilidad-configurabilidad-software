@@ -2,11 +2,14 @@
 
 Los flags con nombre literal se buscan en el código con una
 expresión regular. Los de exportación se forman con el nombre
-del plugin, así que se añaden a partir de los exportadores.
+del plugin, así que se añaden a partir de los exportadores que
+trae el gestor y de los plugins que acompañan al material, estén
+instalados o no.
 """
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 CAP08 = Path(__file__).parents[2] / "cap08"
@@ -21,6 +24,17 @@ def consultados():
     for f in (CAP08 / "gestor").rglob("*.py"):
         nombres |= set(LITERAL.findall(f.read_text("utf-8")))
     nombres |= {f"exportar_{p}" for p in disponibles()}
+    nombres |= {f"exportar_{p}" for p in plugins_del_material()}
+    return nombres
+
+
+def plugins_del_material():
+    """Exportadores que declaran los pyproject.toml de cap08."""
+    nombres = set()
+    for f in CAP08.glob("*/pyproject.toml"):
+        proyecto = tomllib.loads(f.read_text("utf-8")).get("project", {})
+        grupo = proyecto.get("entry-points", {}).get("gestor.exportadores", {})
+        nombres |= set(grupo)
     return nombres
 
 
@@ -39,6 +53,4 @@ def test_no_hay_flags_sin_declarar():
 def test_no_hay_flags_huerfanos():
     huerfanos = declarados() - consultados()
     assert huerfanos == set(), (
-        f"flags declarados que nadie consulta: {sorted(huerfanos)}. "
-        "Si es exportar_md, instala el plugin desde la carpeta cap08 con "
-        "pip install ./plugin-markdown")
+        f"flags declarados que nadie consulta: {sorted(huerfanos)}")

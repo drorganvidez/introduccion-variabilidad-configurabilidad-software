@@ -29,7 +29,7 @@ Las órdenes de Kconfiglib leen el fichero `Kconfig` de la carpeta actual. Desde
 alldefconfig            # escribe .config con los valores por defecto
 setconfig INTERFAZ_WEB=y
 setconfig PERSISTENCIA_MEMORIA=y NOTIFICACIONES=y   # lo rechaza
-menuconfig              # interfaz de texto, en Windows necesita windows-curses
+menuconfig              # interfaz de texto; en Windows, antes: pip install windows-curses
 ```
 
 ## Descargar solo los Kconfig del kernel
@@ -42,6 +42,6 @@ cd ..
 python contar_kconfig.py linux
 ```
 
-Con la versión 7.4-rc7, descargada el 15 de diciembre de 2026, el clon ocupa unos 37 MB y el recuento da 1973 ficheros, 22987 entradas y 22171 símbolos distintos. Con otra versión saldrán otras cifras.
+Con la versión 7.4-rc7, descargada el 15 de diciembre de 2026, el clon ocupa menos de 40 MB (unos 30 MB de ficheros, 37 MB en disco) y el recuento da 1973 ficheros, 22987 entradas y 22171 símbolos distintos. Con otra versión saldrán otras cifras.
 
 Las soluciones de los ejercicios están en `../soluciones/cap09.md`.

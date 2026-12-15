@@ -27,8 +27,8 @@ soluciones. En todas el envío real se ha cambiado por `print`.
 Este capítulo no tiene instalación propia. Usa el entorno `.venv` de la
 raíz del material, creado con `pip install -r requirements.txt` como
 explica el `README.md` de la raíz. Las órdenes siguientes empiezan en esta
-carpeta, `cap07`, y vuelven a ella al terminar cada bloque, así que se
-pueden pegar seguidas.
+carpeta, `cap07`, y vuelven a ella al terminar cada bloque. El primer bloque
+vale en cualquier terminal.
 
 ```
 cd a_anotativo
@@ -42,17 +42,32 @@ python componer.py producto Correo
 cd producto
 python -m gestor nueva "regar"
 cd ../..
+```
 
+La versión de parámetros lee los canales de una variable de entorno, que se
+fija de forma distinta en cada terminal. En Bash, Git Bash, Linux o macOS:
+
+```
 cd c_inyeccion
 GESTOR_NOTIFICACIONES=correo,telegram python -m gestor nueva "regar"
 cd ..
-
-python medir.py
 ```
 
-En Windows con PowerShell la variable de entorno se fija antes, en una
-línea aparte, con `$env:GESTOR_NOTIFICACIONES = "correo,telegram"`, y se
-borra después con `Remove-Item Env:GESTOR_NOTIFICACIONES`.
+En PowerShell:
+
+```
+cd c_inyeccion
+$env:GESTOR_NOTIFICACIONES = "correo,telegram"
+python -m gestor nueva "regar"
+Remove-Item Env:GESTOR_NOTIFICACIONES
+cd ..
+```
+
+Para terminar, en cualquier terminal:
+
+```
+python medir.py
+```
 
 `preproc.py` y `componer.py` comprueban los nombres contra
 `../modelos/gestor-tareas.uvl` y se niegan a derivar si alguno no es una

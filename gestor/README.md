@@ -52,6 +52,8 @@ idioma = "en"
 Una clave que no sea `persistencia`, `ruta` o `idioma`, por ejemplo una mal
 escrita como `idoma`, hace que el gestor se niegue a arrancar y diga cuál
 es.
+Si creas un `gestor.toml` para probar, bórralo al terminar. Las prácticas
+que parten de esta carpeta suponen que no hay ninguno.
 
 ## Pruebas
 

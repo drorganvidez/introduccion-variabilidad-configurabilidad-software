@@ -40,7 +40,7 @@ Al añadir un cliente más hay que localizar todas las condiciones de ese tipo r
 
 ## Práctica
 
-Las cifras dependen de la versión de cada programa. Con Git 2.56, `git help --config` lista 1025 nombres de variables. Con Bash 5.3, `shopt` muestra 60 opciones y `set -o`, 28. Todas las de Bash son booleanas, porque cada una aparece como `on` u `off`.
+Las cifras dependen de la versión de cada programa. Con Git 2.56.1, `git help --config` lista 1023 nombres de variables. Su salida tiene 1025 líneas, porque termina con una línea en blanco y otra que remite a `git help config`, así que `git help --config | wc -l` da 1025 y, en PowerShell, `(git help --config | Measure-Object -Line).Lines` da 1024, porque no cuenta la línea en blanco. Con Bash 5.3, `shopt` muestra 60 opciones y `set -o`, 28. Todas las de Bash son booleanas, porque cada una aparece como `on` u `off`.
 
 En Git hay de los tres tipos. `commit.gpgSign` es booleana, `core.compression` es numérica y `user.name` es de texto.
 

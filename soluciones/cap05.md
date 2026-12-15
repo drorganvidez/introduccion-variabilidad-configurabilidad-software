@@ -27,7 +27,7 @@ Desde la carpeta `cap05` se comprueba así.
 python analiza.py ../modelos/reloj.uvl
 ```
 
-flamapy da 48 con el modelo `modelos/reloj.uvl` y 64 si se borra la restricción.
+flamapy da 48 con el modelo `modelos/reloj.uvl` y 64 si se borra la restricción. Al borrarla hay que borrar también la línea `constraints`, porque el bloque se queda vacío y flamapy 2.9.0 no lo acepta. Responde `Syntax error at line 18, column 0: mismatched input '<EOF>' expecting NEWLINE` y `Parsing failed due to syntax errors`.
 
 ## E5.3
 
@@ -73,7 +73,7 @@ El script `cap05/muertas.py` recorre un directorio de forma recursiva, analiza c
 python muertas.py ruta/al/conjunto/de/uvlhub
 ```
 
-Sobre las carpetas del repositorio encuentra dos modelos, `modelos/gestor-muertas.uvl` con Web, Memoria y OAuth, y `soluciones/modelos/e5-3-muerta.uvl` con Temas. Informa aparte de `modelos/gestor-vacio.uvl`, que no admite ningún producto y en el que, por tanto, todas las características están muertas. Sin argumento, el script muestra cómo se usa.
+Sobre las carpetas del repositorio (`python muertas.py ..`) encuentra, entre otros, `modelos/gestor-muertas.uvl` con Web, Memoria y OAuth, y `soluciones/modelos/e5-3-muerta.uvl` con Temas. Informa aparte de `modelos/gestor-vacio.uvl`, que no admite ningún producto y en el que, por tanto, todas las características están muertas, y de `modelos/tienda-cardinalidad.uvl`, que ningún solver de flamapy 2.9.0 sabe analizar porque usa una cardinalidad de característica. Si recibe un fichero `.uvl` en lugar de una carpeta, analiza solo ese modelo, y si la ruta no existe o no contiene ningún modelo, lo dice y termina. Sin argumento, el script muestra cómo se usa.
 
 ## E5.5
 

@@ -1,0 +1,17 @@
+features
+    Cafetera
+        mandatory
+            Deposito {abstract}
+                alternative
+                    Pequeno
+                    Grande
+        optional
+            Molinillo
+            Leche {abstract}
+                or
+                    Espumador
+                    Calentador
+
+constraints
+    Molinillo => Grande
+    Calentador => Molinillo & Pequeno

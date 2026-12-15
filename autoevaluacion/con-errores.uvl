@@ -1,0 +1,26 @@
+features
+    Gestor
+        mandatory
+            Interfaz {abstract}
+                alternative
+                    CLI
+                    Web
+            Persistencia {abstract}
+                alternative
+                    Memoria
+                    JSON
+                    SQLite
+        optional
+            Notificaciones {abstract}
+                or
+                    Correo
+                    Telegram
+            Exportación {abstract}
+                or
+                    CSV
+                    PDF
+
+constraints
+    Notificaciones => !Memoria
+    'Web' => PDF
+    Telegram => CLI & Web

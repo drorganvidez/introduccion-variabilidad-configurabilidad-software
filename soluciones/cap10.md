@@ -26,17 +26,17 @@ Después de la corrección, `python rendimiento.py` ya no omite ningún producto
 ```
 aprendizaje 40 productos, validación 40
 término         ms   intervalo del 95 %
-base          -0.4      -3.2 a     2.0
-Web           -1.0      -3.0 a     1.1
-JSON          80.9      78.5 a    83.2
-SQLite       461.2     458.1 a   464.3
-Correo        -0.2      -2.6 a     1.9
-Telegram      -0.0      -2.7 a     3.0
-CSV           -0.2      -2.0 a     2.1
-PDF           -0.8      -3.2 a     1.4
-OAuth          2.3      -1.2 a     7.4
-EN             1.5      -0.3 a     3.7
-error relativo mediano en validación 1%
+base          -0.9      -6.7 a     3.9
+Web           -0.0      -6.6 a     6.6
+JSON          96.2      89.5 a   102.5
+SQLite       472.7     467.9 a   478.7
+Correo         3.2      -3.2 a     9.5
+Telegram       4.3      -2.0 a    10.7
+CSV            0.0      -4.2 a     5.2
+PDF            0.3      -4.6 a     5.2
+OAuth         -1.1      -8.3 a     6.2
+EN             1.5      -3.0 a     6.4
+error relativo mediano en validación 3%
 ```
 
 Los milisegundos dependen de la máquina y cambian un poco en cada ejecución. Lo que se mantiene es que SQLite pesa varias veces más que JSON, JSON mucho más que el resto y que la base y las demás características quedan en unos pocos milisegundos, con intervalos que contienen el cero o se quedan muy cerca de él. El modelo es parecido al de la tabla 10.2, pero ahora incluye productos con SQLite y Telegram, que antes no se podían medir.
