@@ -122,8 +122,8 @@ El número de cifras de `2^9951 · 3^12225` es `⌊9951·log10(2) + 12225·log10
 
 ```
 9951 · 0,30103 ≈ 2995,55
-12225 · 0,47712 ≈ 5832,84
-total ≈ 8828,39, así que 8829 cifras
+12225 · 0,47712 ≈ 5832,80
+total ≈ 8828,36, así que 8829 cifras
 ```
 
 La cifra real es mucho menor por varios motivos. Las dependencias impiden activar la mayoría de los símbolos sin activar antes otros. Cada `choice` deja elegir uno de sus símbolos, no cualquier combinación. Muchos símbolos no tienen prompt y su valor se deduce de los demás. Y cada configuración pertenece a una sola arquitectura, de modo que los símbolos de las otras veinte no cuentan.

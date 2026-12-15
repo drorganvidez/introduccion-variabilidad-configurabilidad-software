@@ -14,7 +14,7 @@ La carpeta `soluciones` tiene un fichero por capítulo con las soluciones comple
 
 ## Instalación
 
-Los scripts usan Python y flamapy 2.9.0. Esa versión de flamapy necesita Python 3.11 o 3.12, porque una de sus dependencias, `python-sat`, no publica paquetes para versiones posteriores.
+Los scripts usan Python y flamapy 2.9.0. Esa versión de flamapy necesita Python 3.11 o posterior, pero una de sus dependencias, `python-sat`, solo publica paquetes ya compilados para la 3.11 y la 3.12. Con versiones posteriores pip intenta compilarla y falla si no tienes un compilador de C. Usa Python 3.12.
 
 ```
 git clone https://github.com/drorganvidez/introduccion-variabilidad-configurabilidad-software.git

@@ -125,7 +125,7 @@ En el ciclo de vida ninguna de las dos tiene tablas propias, así que ninguna ti
 
 ## E13.8
 
-La línea del gestor de la práctica no tiene Telegram ni interfaces, así que el ejercicio ensaya una especialización parecida sobre una copia del modelo. Desde `gestor_full` seleccionado:
+La restricción nueva es una especialización, porque quita productos sin añadir ninguno. Con `gestor_full` seleccionado, se ensaya sobre una copia del modelo.
 
 ```bash
 cp splent_spl_gestor/gestor_spl.uvl /tmp/v2.uvl

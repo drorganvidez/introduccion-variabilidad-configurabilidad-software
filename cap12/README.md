@@ -6,14 +6,15 @@
 | `lista-replicacion.md` | Lista de comprobación para replicar un resultado |
 | `analizar_carpeta.py` | Cuenta características y configuraciones de todos los `.uvl` de una carpeta, con tiempo límite |
 
-Copia los dos ficheros para cada artículo que leas y rellénalos a medida que avanzas.
+Copia la plantilla y la lista para cada artículo que leas y rellénalas a medida que avanzas.
+
+El script recibe la carpeta y, opcionalmente, el tiempo límite en segundos por modelo, 60 por defecto. Necesita flamapy 2.9.0, instalado como se explica en el `README.md` de la raíz.
 
 ```bash
-pip install flamapy
 python analizar_carpeta.py carpeta-con-modelos 60 > resultados.csv
 ```
 
-Sobre los modelos del capítulo 11 imprime esto.
+Sobre los modelos del capítulo 11, con `python analizar_carpeta.py ../cap11`, imprime esto.
 
 ```
 modelo,caracteristicas,configuraciones

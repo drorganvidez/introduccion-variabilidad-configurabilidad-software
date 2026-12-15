@@ -11,7 +11,7 @@ Comprueba que tu ejemplo tiene un conjunto de productos, una parte común gestio
 La adopción extractiva, porque ya existen productos y la plataforma común se puede sacar de ellos.
 
 1. Compara los cinco clones entre sí y con el código del que partieron para inventariar qué tienen en común y en qué difieren.
-2. Escribe un modelo de características a partir de esas diferencias, con las restricciones que descubras entre ellas.
+2. Escribe un modelo de variabilidad a partir de esas diferencias, con las restricciones que descubras entre ellas.
 3. Extrae el código común a una plataforma y convierte cada diferencia en una característica, empezando por migrar un solo cliente para validar el enfoque antes de mover los demás.
 
 ## E3.3

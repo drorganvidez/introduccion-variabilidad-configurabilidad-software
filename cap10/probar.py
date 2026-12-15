@@ -22,19 +22,24 @@ else:
     muestra = fm.sampling(int(sys.argv[2]))
 
 t = time.perf_counter()
-fallos = []
+fallos, sanos = [], []
 for conf in muestra:
     error = probar(conf)
     if error:
         fallos.append((sorted(seleccionadas(conf)), error))
+    else:
+        sanos.append(seleccionadas(conf))
 s = time.perf_counter() - t
 print(f"{len(muestra)} productos probados en {s:.1f} s,"
       f" {len(fallos)} fallan")
-for conf, error in fallos[:3]:
+for conf, error in fallos[:3] if modo == "todas" else fallos:
     print(" ", error)
     print("   ", " ".join(conf))
 if fallos:
     comunes = set.intersection(*(set(c) for c, _ in fallos))
-    nucleo = set(fm.core_features())
+    sospechosas = sorted(comunes - set(fm.core_features()))
     print("comunes a todos los fallos, sin contar el núcleo:")
-    print("   ", " ".join(sorted(comunes - nucleo)))
+    print("   ", " ".join(sospechosas))
+    print("productos sanos que contienen cada una:")
+    print("   ", "  ".join(f"{f} {sum(f in c for c in sanos)}"
+                           for f in sospechosas))

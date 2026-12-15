@@ -48,8 +48,8 @@ lo siguiente (comprobado con el código del repositorio).
 En C el fallo aparecería al compilar, pero solo al compilar una variante con
 Telegram. En Python aparece aún más tarde, al ejecutar esa línea. En los dos
 casos nadie lo ve hasta que alguien prueba precisamente esa variante, que es
-la razón por la que el capítulo 10 insiste en probar muestras de
-configuraciones. Como aquí las anotaciones son comentarios, hay un remedio
+la razón por la que conviene probar muestras de configuraciones como las del
+capítulo 6. Como aquí las anotaciones son comentarios, hay un remedio
 barato. Un analizador estático pasado sobre el código 150 %, sin preprocesar,
 ve todos los bloques a la vez.
 
@@ -64,8 +64,7 @@ Con `--idioma en` y los avisos por correo, el gestor responde `Task 1
 created` pero el aviso dice `Nueva tarea 1. regar`. Los textos de los avisos
 están escritos a mano en español en las tres versiones. Cada característica
 funciona bien por separado y el fallo solo aparece cuando están juntas
-Notificaciones e Idioma EN, que es la definición de interacción entre
-características.
+Notificaciones e Idioma EN.
 
 En la versión composicional la corrección consiste en pasar la configuración
 a `instalar` y elegir los textos según el idioma. El fichero
@@ -75,8 +74,8 @@ a `instalar` y elegir los textos según el idioma. El fichero
 está en `soluciones/cap07/test_soluciones.py`.
 
 Una solución más limpia es que los avisos usen el mismo traductor que el
-resto del gestor, añadiendo sus claves a `idioma.py`. Así la interacción se
-resuelve una vez en lugar de una por canal.
+resto del gestor, añadiendo sus claves a `idioma.py`. Así el problema se
+resuelve una vez en lugar de una vez por canal.
 
 ## E7.4. Script de trazabilidad
 
@@ -121,7 +120,7 @@ capítulo 2.
 | Idioma | parámetros, ficheros de textos | arranque |
 | Autenticación | composicional, con un módulo que se engancha a las rutas web | empaquetado |
 | Notificaciones | composicional con eventos | empaquetado |
-| Exportación | plugins activables, como en el capítulo 8 | ejecución |
+| Exportación | plugins que se activan y desactivan sin reinstalar | ejecución |
 
 Si en el capítulo 2 decidiste resolver la persistencia al compilar, la
 fábrica sigue valiendo, pero el producto llevaría el código de las tres

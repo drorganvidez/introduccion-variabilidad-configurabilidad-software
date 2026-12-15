@@ -15,6 +15,7 @@ from flamapy.interfaces.python.flamapy_feature_model import (
     FLAMAFeatureModel)
 
 logging.disable(logging.WARNING)
+sys.stdout.reconfigure(encoding="utf-8")
 
 
 def productos(ruta):

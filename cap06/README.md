@@ -4,7 +4,7 @@ Material del capítulo 6. Todos los scripts usan el modelo `gestor-tareas.uvl` d
 
 ## Preparar el entorno
 
-Los scripts se han probado con flamapy 2.9.0 y Python 3.12. Con Python 3.14 en Windows, pip intenta compilar `python-sat` y falla si no tienes Visual Studio, así que conviene usar 3.12 o 3.13.
+Los scripts se han probado con flamapy 2.9.0 y Python 3.12. Con Python 3.13 o posterior pip intenta compilar `python-sat` y falla si no tienes un compilador de C, así que conviene usar 3.12.
 
 ```
 python -m venv venv

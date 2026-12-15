@@ -10,7 +10,7 @@ El informe de una página debe dejar claro qué nivel de la ACM has alcanzado. S
 
 ## E12.1
 
-Las actas están en DBLP buscando `VARIABILITY` y abriendo el volumen del año. Para años anteriores a 2026 busca `SPLC`, `VaMoS` o `ICSR`, los tres congresos que se unieron en VARIABILITY. Para clasificar, usa una tabla con una fila por artículo y una columna por problema abierto (ingeniería inversa, escala del análisis, muestreo y prueba, rendimiento, evolución, modelos de lenguaje), y añade una columna «otros». Un artículo puede marcar varias columnas. Cuenta las marcas por columna. El resultado depende del año, pero conviene comprobar si los temas «otros» se repiten, porque pueden ser un problema abierto que el capítulo no recoge.
+Las actas están en DBLP buscando `VARIABILITY` y abriendo el volumen del año. Para clasificar, usa una tabla con una fila por artículo y una columna por problema abierto (ingeniería inversa, escala del análisis, muestreo, prueba y rendimiento, evolución, modelos de lenguaje), y añade una columna «otros». Un artículo puede marcar varias columnas. Cuenta las marcas por columna. El resultado depende del año, pero conviene comprobar si los temas «otros» se repiten, porque pueden ser un problema abierto que el capítulo no recoge.
 
 ## E12.2
 
@@ -18,8 +18,8 @@ Ejemplo de resumen tras la primera pasada.
 
 1. El artículo aborda cómo obtener un modelo de características a partir de las dependencias y las descripciones de las opciones de un sistema ya existente.
 2. La parte difícil es la jerarquía, porque muchas jerarquías distintas son compatibles con las mismas dependencias.
-3. Proponen un procedimiento que propone padres candidatos para cada característica a partir de las dependencias y de la similitud entre las descripciones textuales, y deja la decisión final a una persona.
-4. Lo validan con los modelos de variabilidad de sistemas reales de software de sistemas, como el kernel de Linux, comparando los padres sugeridos con los de los modelos reales.
+3. Proponen un procedimiento que sugiere padres candidatos para cada característica a partir de las dependencias y de la similitud entre las descripciones textuales, y deja la decisión final a una persona.
+4. Lo validan con sistemas reales que ya tienen un modelo de variabilidad, como el kernel de Linux, comparando los padres sugeridos con los de los modelos reales.
 5. La conclusión es que la combinación de dependencias y texto reduce mucho el trabajo de quien construye el modelo, aunque no lo elimina.
 
 Comprueba en la segunda pasada qué sistemas exactos usan y con qué medidas evalúan las sugerencias.

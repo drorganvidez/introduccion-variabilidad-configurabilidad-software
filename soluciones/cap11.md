@@ -17,7 +17,7 @@ done
 | refactor | 288 | 0 | 0 | refactorización |
 | sin-memoria | 384 | 32 | 128 | arbitraria |
 
-Los 64 productos perdidos son exactamente los que llevan Telegram y CLI. Como la edición es una especialización, la nueva versión de la característica de notificaciones es una versión mayor.
+Los 64 productos perdidos son exactamente los que llevan Telegram y CLI. Como la edición es una especialización, el modelo pasa de la 1.4.0 a la 2.0.0, y lo mismo vale para la nueva versión de la característica de notificaciones.
 
 Por debajo de la 1.0.0, el número que anuncia un cambio incompatible es el menor, así que una característica que ya estuviera en la 0.x subiría de 0.4.2 a 0.5.0. Un fichero de cambios razonable diría algo así.
 

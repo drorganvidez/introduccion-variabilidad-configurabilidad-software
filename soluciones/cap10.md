@@ -19,7 +19,7 @@ La pieza que incumple el contrato es `SQLite`, porque las otras persistencias de
         return [Tarea(t, date.fromisoformat(v)) for t, v in filas]
 ```
 
-Con ella, `python probar.py todas` da `288 productos probados, 0 fallan`.
+Con ella, `python probar.py todas` termina con `0 fallan` (`288 productos probados en 3.0 s, 0 fallan` en un ordenador con Windows).
 
 ## E10.1
 

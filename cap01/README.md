@@ -2,9 +2,9 @@
 
 ## Práctica. Cuenta las opciones de un programa que uses a diario
 
-Elige `git`, VS Code, Firefox o tu shell y busca dónde guarda sus opciones. En `git` basta con `git help config`, en Firefox con `about:config` y en VS Code con su `settings.json`. Cuenta cuántas hay aproximadamente y clasifícalas en booleanas, numéricas y de texto. Después busca dos opciones que dependan una de otra, es decir, que una solo tenga efecto si la otra está activada.
+Elige `git`, VS Code, Firefox o tu shell y busca dónde documenta sus opciones. En `git` basta con `git help config`, en Firefox con `about:config`, en VS Code con la orden `Preferences: Open Default Settings (JSON)` y en Bash con `shopt` y `set -o`. Cuenta cuántas hay aproximadamente y clasifícalas en booleanas, numéricas y de texto. Después busca dos opciones que dependan una de otra, es decir, que una solo tenga efecto si la otra está activada.
 
-Ese par de opciones es una restricción. En el capítulo 4 aprenderás a escribirla en un modelo.
+Esa dependencia entre dos opciones es una restricción.
 
 ## Ficheros
 

@@ -22,7 +22,7 @@ Un caso conocido es el de los puntos de administración que muchos frameworks we
 
 En rendimiento el patrón es parecido. Un registro de trazas muy detallado, controlado por una opción en caliente, puede quedarse activado y multiplicar la escritura en disco.
 
-Cualquier caso que encuentres sirve si muestra la misma idea. Retrasar la decisión hace que el código de todas las variantes viaje en el producto y que una combinación no probada llegue a producción.
+Cualquier caso, real o verosímil, sirve si muestra la misma idea. Retrasar la decisión hace que el código de todas las variantes viaje en el producto y que una combinación no probada llegue a producción.
 
 ## E2.5
 
