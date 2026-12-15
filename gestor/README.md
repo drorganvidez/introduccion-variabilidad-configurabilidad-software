@@ -13,8 +13,8 @@ externas. Implementa estas características del modelo
 
 La interfaz web, la autenticación, las notificaciones y la exportación no
 están aquí. Las notificaciones se añaden en `cap07`, la exportación en
-`cap08` y la versión completa como línea de producto se construye con
-SPLENT en el capítulo 13.
+`cap08` y la versión completa como línea de producto se construye en el
+capítulo 13.
 
 ## Uso
 

@@ -19,47 +19,14 @@ done
 
 Los 64 productos perdidos son exactamente los que llevan Telegram y CLI. Como la edición es una especialización, la nueva versión de la característica de notificaciones es una versión mayor.
 
-La línea SPLENT del capítulo 13 no tiene Telegram ni interfaces, así que allí se ensaya una especialización equivalente sobre una copia del modelo. Desde `gestor_full` seleccionado:
-
-```bash
-cp splent_spl_gestor/gestor_spl.uvl /tmp/v2.uvl
-printf '    notify_mail => tasks_priority\n' >> /tmp/v2.uvl
-splent product:validate --only config --model /tmp/v2.uvl
-splent product:validate --only config --model /tmp/v2.uvl \
-    --features auth,session_filesystem,tasks,notify_mail
-```
-
-El producto completo sigue siendo válido. La segunda selección falla en la fase de configuración.
-
-```
-❌ Configuration is NOT satisfiable under UVL constraints
-   the constraint notify_mail => tasks_priority does not hold: notify_mail is selected, tasks_priority is not
-```
-
-El ensayo de la publicación no cambia nada. Con una característica recién creada, sin remoto ni credenciales, termina así.
-
-```bash
-splent feature:release splent_feature_notify_mail --dry-run --bump major
-```
-
-```
-version  0.0.1 -> 1.0.0 in [project].version of pyproject.toml
-Dry run. Nothing was changed: no file, no commit, no tag, nothing pushed or uploaded.
-A real release would be refused right now:
-  - the repository has no 'origin' remote
-  - forge: SPLENT_FORGE_TOKEN is not set
-  - pypi: PyPI credentials are not set
-```
-
 Por debajo de la 1.0.0, el número que anuncia un cambio incompatible es el menor, así que una característica que ya estuviera en la 0.x subiría de 0.4.2 a 0.5.0. Un fichero de cambios razonable diría algo así.
 
 ```
 ## 2.0.0
-Cambio incompatible. Las notificaciones por correo necesitan la
-prioridad de las tareas. Los productos con notify_mail y sin
-tasks_priority dejan de ser válidos. Si usas uno, añade
-tasks_priority antes de fijar esta versión. Si no usas
-notify_mail, no tienes que hacer nada.
+Cambio incompatible. Telegram exige ahora la interfaz web. Los
+64 productos con Telegram y CLI dejan de ser válidos. Si usas
+uno, pasa a la interfaz web o quita Telegram antes de actualizar.
+Si no usas Telegram, no tienes que hacer nada.
 ```
 
 ## E11.1
@@ -106,6 +73,6 @@ Necesitas de cada rama su historia de cambios, sus pruebas y, sobre todo, a algu
 
 ## E11.6
 
-Si no haces nada, no cambia nada. El producto sigue fijado a la 1.4.2, que está en la caché como copia de solo lectura, y se reconstruye igual. Lo que pierde es acceso a lo que traiga la 2.0.0 y a las correcciones posteriores, que `feature:versions --status` señala como versiones de retraso.
+Si no haces nada, no cambia nada. El fichero de bloqueo sigue fijando la 1.4.2 y el producto se reconstruye idéntico. Lo que pierde es lo que traiga la 2.0.0 y las correcciones posteriores.
 
-Con `feature:attach` y la versión 2.0.0, la nueva versión sustituye a la antigua en el `pyproject.toml` del producto, se instala en el contenedor y la aplicación se recarga. Como es una versión mayor, puede haber cambios incompatibles. Antes de adoptarla hay que leer su fichero de cambios, validar el producto y, si la característica tiene migraciones, aplicarlas.
+Si actualizas el fichero de bloqueo a la 2.0.0, la próxima instalación trae la versión nueva. Como es una versión mayor, puede haber cambios incompatibles. Antes de adoptarla hay que leer su fichero de cambios y pasar las pruebas del producto.

@@ -123,6 +123,42 @@ La respuesta depende de las dos características que elijas. Lo que hay que mira
 
 En el ciclo de vida ninguna de las dos tiene tablas propias, así que ninguna tiene migraciones y las dos siguen el camino del ejercicio E13.5, sin pasar por `migrated`. La diferencia no está en el ciclo sino en lo que aportan al producto. La light añade algo que el usuario ve en la interfaz, y la service ofrece lógica que usan otras características sin que tenga pantalla propia.
 
+## E13.8
+
+La línea del gestor de la práctica no tiene Telegram ni interfaces, así que el ejercicio ensaya una especialización parecida sobre una copia del modelo. Desde `gestor_full` seleccionado:
+
+```bash
+cp splent_spl_gestor/gestor_spl.uvl /tmp/v2.uvl
+printf '    notify_mail => tasks_priority\n' >> /tmp/v2.uvl
+splent product:validate --only config --model /tmp/v2.uvl
+splent product:validate --only config --model /tmp/v2.uvl \
+    --features auth,session_filesystem,tasks,notify_mail
+```
+
+El producto completo sigue siendo válido. La segunda selección falla en la fase de configuración.
+
+```
+❌ Configuration is NOT satisfiable under UVL constraints
+   the constraint notify_mail => tasks_priority does not hold: notify_mail is selected, tasks_priority is not
+```
+
+El ensayo de la publicación no cambia nada. Con una característica recién creada, sin remoto ni credenciales, termina así.
+
+```bash
+splent feature:release splent_feature_notify_mail --dry-run --bump major
+```
+
+```
+version  0.0.1 -> 1.0.0 in [project].version of pyproject.toml
+Dry run. Nothing was changed: no file, no commit, no tag, nothing pushed or uploaded.
+A real release would be refused right now:
+  - the repository has no 'origin' remote
+  - forge: SPLENT_FORGE_TOKEN is not set
+  - pypi: PyPI credentials are not set
+```
+
+El fichero de cambios de `notify_mail` debe decir que los productos con `notify_mail` y sin `tasks_priority` dejan de ser válidos, y que quien use uno tiene que añadir `tasks_priority` antes de fijar la nueva versión.
+
 ## Práctica del marketplace
 
 No tiene una única solución. Comprueba tres cosas. Las características que el configurador marca por ti antes de elegir nada deben coincidir con las características núcleo que da flamapy sobre el UVL descargado. Cada característica que el configurador marca o descarta después de una elección debe poder explicarse con una rama del árbol o una restricción del modelo. Y el producto que crean los comandos debe arrancar con exactamente las características que elegiste, cosa que puedes ver con `splent feature:status`.

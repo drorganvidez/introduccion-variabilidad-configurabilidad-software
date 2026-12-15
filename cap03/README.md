@@ -1,13 +1,9 @@
 # Capítulo 3. Líneas de producto y sistemas configurables
 
-## Práctica. Explora un modelo real en UVLHub
+## Práctica. Analiza una familia de productos real
 
-Entra en https://www.uvlhub.io, elige un conjunto de datos y abre uno de sus modelos. Averigua qué familia de productos describe, qué características comparten todos los productos y cuáles varían. Anota también si el modelo procede de la industria, de un artículo o de un trabajo de clase, porque esa procedencia cambia mucho lo que puedes concluir de él.
+Elige una familia de productos de software que uses, como las ediciones de un sistema operativo, los planes de un servicio en línea o las variantes de una aplicación móvil. Busca en su web qué comparten todas las ediciones y qué cambia entre ellas. Anota para cada diferencia quién la decide y en qué momento. Con lo visto en el capítulo, argumenta si te parece una línea de producto planificada o una familia que creció clonando y adaptando.
 
-Si descargas el modelo, el script `../cap05/analiza.py` te da sus características núcleo, que son las que comparten todos los productos.
-
-```
-python ../cap05/analiza.py modelo-descargado.uvl
-```
+No hay una única respuesta. Una tabla con tres columnas, diferencia, quién decide y cuándo, es suficiente para ordenar lo que encuentres.
 
 Las soluciones de los ejercicios están en `../soluciones/cap03.md`.

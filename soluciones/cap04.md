@@ -1,6 +1,6 @@
 # Soluciones del capítulo 4
 
-Todos los modelos de este capítulo están en `soluciones/modelos` y se pueden analizar con `cap05/analiza.py`.
+Todos los modelos de este capítulo están en `soluciones/modelos`.
 
 ## E4.1
 
@@ -117,3 +117,9 @@ constraints
 ```
 
 El modelo admite 44 configuraciones. Es el fichero `e4-5-git.uvl`.
+
+## E4.6
+
+No tiene una única solución. Las características que comparten todos los productos son la raíz y las obligatorias que cuelgan de ella por caminos de obligatorias. Las que varían son las opcionales y los hijos de los grupos, y las restricciones entre ramas limitan cómo se combinan.
+
+La procedencia figura en la descripción y en los metadatos del conjunto de datos. Un modelo de un trabajo de clase suele ser pequeño y limpio. Uno extraído de un sistema real suele ser grande, con muchas restricciones, y dice más sobre cómo es la variabilidad de verdad.

@@ -47,9 +47,9 @@ Con modelos de unos pocos cientos de características el recuento suele tardar p
 
 Ejemplo de propuesta.
 
-- Pregunta. ¿Las restricciones que SPLENT deduce del código de una característica coinciden con las que escribiría a mano su autor?
-- Datos. Las características de la línea de ejemplo de SPLENT y de dos líneas creadas en asignaturas, con el modelo UVL escrito a mano por sus autores.
-- Método. Quitar las restricciones del modelo, añadir las características una a una con `spl:add-feature` y comparar las restricciones deducidas con las originales. Medir cuántas coinciden, cuántas faltan y cuántas sobran.
+- Pregunta. ¿Las dependencias que se deducen de los `import` de un proyecto Python con plugins coinciden con las restricciones que escribiría a mano su autor?
+- Datos. Tres proyectos Python con plugins cuyos autores acepten escribir a mano el modelo UVL de sus opciones.
+- Método. Extraer con un script las dependencias entre plugins a partir de los `import` y compararlas con las restricciones del modelo escrito a mano. Medir cuántas coinciden, cuántas faltan y cuántas sobran.
 - Criterio. La respuesta es sí si las deducidas cubren al menos la mayoría de las originales y ninguna de las que sobran prohíbe un producto que se use. Fija el umbral antes de mirar los datos.
 
 Una buena propuesta para un trabajo de fin de ciclo o de grado cabe en un semestre, usa datos que ya existen y tiene un criterio de éxito decidido de antemano.
